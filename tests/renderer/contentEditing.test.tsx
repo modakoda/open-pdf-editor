@@ -27,7 +27,7 @@ import type { ContentEdit, EditorDocument, FieldObject, FormFieldInfo } from '@c
 import { App } from '@renderer/App'
 import { resetCommandState, runCommand } from '@renderer/actions/commands'
 import { runFind } from '@renderer/actions/find'
-import { collectFields, fieldNamesClash, summarizeValue, validateFieldName } from '@renderer/components/sidebar/FieldsPanel'
+import { collectFields, summarizeValue, validateFieldName } from '@renderer/components/sidebar/FieldsPanel'
 import { PAGE_RENDERED_EVENT } from '@renderer/components/viewer/PageView'
 import { previewKeyFor, releasePreviews } from '@renderer/pdf/previews'
 import { selectionLabel } from '@renderer/state/selectors'
@@ -226,8 +226,8 @@ describe('fields tab', () => {
     expect(entries[4].widgetCount).toBe(2)
     expect(validateFieldName(doc, entries[0], 'email')).toMatch(/already exists/)
     expect(validateFieldName(doc, entries[0], 'notes')).toMatch(/already exists/) // a FieldObject
-    expect(validateFieldName(doc, entries[0], '  ')).toMatch(/Enter/)
-    expect(validateFieldName(doc, entries[0], 'a..b')).toMatch(/“\.\.”/)
+    expect(validateFieldName(doc, entries[0], '  ')).toMatch(/empty/)
+    expect(validateFieldName(doc, entries[0], 'a..b')).toMatch(/Invalid/)
     expect(validateFieldName(doc, entries[0], 'name')).toBeNull()
     expect(validateFieldName(doc, entries[0], 'person.first')).toBeNull()
     // Radio buttons of the group being renamed do not clash with each other.
@@ -239,9 +239,6 @@ describe('fields tab', () => {
     doc.sources.src1 = { ...doc.sources.src1, formFields: [...doc.sources.src1.formFields, field('person.first', 'text', 0, 500, '')] }
     const entries = collectFields(doc)
     const name = entries.find((e) => e.name === 'name')!
-    expect(fieldNamesClash('a', 'a.b')).toBe(true)
-    expect(fieldNamesClash('a.b', 'a')).toBe(true)
-    expect(fieldNamesClash('a', 'ab')).toBe(false)
     expect(validateFieldName(doc, name, 'person')).toMatch(/conflicts with the field “person\.first”/)
     expect(validateFieldName(doc, name, 'person.first.middle')).toMatch(/conflicts/)
     expect(validateFieldName(doc, name, 'email.work')).toMatch(/conflicts with the field “email”/)

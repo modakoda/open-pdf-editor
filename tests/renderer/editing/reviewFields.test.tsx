@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { FieldObject, FormFieldInfo } from '@core'
+import { collectFields, validateFieldName as validatePanelName } from '@renderer/components/sidebar/FieldsPanel'
 import { namesClash, validateFieldName } from '@renderer/editing'
 import { activateTool } from '@renderer/editing/tools'
 import { click, doc, drag, loadDoc, makeDoc, makePage, makeSource, mockLayout, objects, renderPage, setTool, store } from './helpers'
@@ -161,6 +162,19 @@ describe('hierarchical field names (#7)', () => {
     expect(validateFieldName(d, null, 'notes.extra', 'f1')).toBeNull()
     expect(validateFieldName(d, null, 'brandNew', null)).toBeNull()
     expect(validateFieldName(d, null, ' ', null)).toMatch(/empty/)
+  })
+
+  it('the Fields panel validates renames with the same rules', () => {
+    const r = (id: string): FieldObject => ({ id, pageId: 'p1', type: 'field', fieldType: 'radio', name: 'G', exportValue: id, x: 0, y: 0, width: 14, height: 14 })
+    setup([r('r1'), r('r2')])
+    const d = doc()
+    const name = collectFields(d).find((e) => e.name === 'name')!
+    const group = collectFields(d).find((e) => e.name === 'G')!
+    expect(validatePanelName(d, name, 'address')).toMatch(/conflicts/)
+    expect(validatePanelName(d, name, 'fixed')).toMatch(/already exists/)
+    expect(validatePanelName(d, name, 'renamed')).toBeNull()
+    expect(validatePanelName(d, group, 'name')).toMatch(/already exists/)
+    expect(validatePanelName(d, group, 'G2')).toBeNull() // the group's own radios don't clash
   })
 
   it('panel rename and default names avoid prefix clashes', async () => {

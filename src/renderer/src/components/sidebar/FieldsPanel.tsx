@@ -32,7 +32,7 @@ import {
   type FormValue
 } from '@core'
 import { applyEdit, isImeComposing } from '@renderer/actions/util'
-import * as editing from '@renderer/editing'
+import { validateFieldName as validateName } from '@renderer/editing/fields'
 import { useEditor, type EditorState } from '@renderer/state/store'
 
 export type FieldKind = 'text' | 'checkbox' | 'radio' | 'dropdown' | 'optionlist' | 'signature' | 'button' | 'unknown'
@@ -213,66 +213,12 @@ export function summarizeValue(entry: FieldEntry): string {
   }
 }
 
-/** True when two fully qualified names cannot coexist: equal, or one is a dotted prefix of the other. */
-export function fieldNamesClash(a: string, b: string): boolean {
-  return a === b || a.startsWith(`${b}.`) || b.startsWith(`${a}.`)
-}
-
-/** Names of every other field of the document (all sources, FieldObjects), excluding `entry`. */
-function otherFieldNames(doc: EditorDocument, entry: FieldEntry): string[] {
-  const names: string[] = []
-  for (const sourceId of Object.keys(doc.sources)) {
-    let fields: { name: string; originalName: string }[]
-    try {
-      fields = getEffectiveFormFields(doc, sourceId)
-    } catch {
-      fields = (doc.sources[sourceId]?.formFields ?? []).map((f) => ({ name: f.name, originalName: f.name }))
-    }
-    for (const f of fields) {
-      if (entry.origin === 'existing' && entry.sourceId === sourceId && entry.originalName === f.originalName) continue
-      names.push(f.name)
-    }
-  }
-  for (const o of doc.objects) {
-    if (o.type === 'field' && !entry.objectIds?.includes(o.id)) names.push(o.name)
-  }
-  return names
-}
-
-type SharedValidator = (
-  doc: EditorDocument,
-  name: string,
-  self: { kind: 'field'; sourceId: string; originalName: string } | { kind: 'object'; id: string }
-) => string | null
-
-/** The editing layer's validateFieldName(), if it is exported (same rules everywhere). */
-function sharedValidator(): SharedValidator | null {
-  try {
-    const fn = (editing as unknown as Record<string, unknown>).validateFieldName
-    return typeof fn === 'function' ? (fn as SharedValidator) : null
-  } catch {
-    return null
-  }
-}
-
 /** Error message for renaming `entry` to `name`, or null when the name is valid. */
 export function validateFieldName(doc: EditorDocument, entry: FieldEntry, name: string): string | null {
-  const trimmed = name.trim()
-  if (trimmed === entry.name) return null
-  const shared = sharedValidator()
-  if (shared) {
-    const self =
-      entry.origin === 'existing'
-        ? { kind: 'field' as const, sourceId: entry.sourceId ?? '', originalName: entry.originalName ?? entry.name }
-        : { kind: 'object' as const, id: entry.objectIds?.[0] ?? '' }
-    return shared(doc, trimmed, self)
-  }
-  if (!trimmed) return 'Enter a field name.'
-  if (/^\.|\.$|\.\./.test(trimmed)) return 'Names cannot start or end with “.” or contain “..”.'
-  const clash = otherFieldNames(doc, entry).find((other) => fieldNamesClash(trimmed, other))
-  if (clash === trimmed) return `A field named “${trimmed}” already exists.`
-  if (clash) return `“${trimmed}” conflicts with the field “${clash}”.`
-  return null
+  if (name.trim() === entry.name) return null
+  return entry.origin === 'existing'
+    ? validateName(doc, entry.sourceId ?? null, name, entry.originalName ?? entry.name)
+    : validateName(doc, null, name, entry.objectIds?.[0] ?? null)
 }
 
 export function renameField(entry: FieldEntry, name: string): boolean {

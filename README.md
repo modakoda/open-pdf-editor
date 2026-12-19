@@ -15,9 +15,20 @@ already in a PDF, redact, fill and create forms, run OCR and sign, all offline.
 | macOS (Apple silicon, Intel) | `.dmg` or `.zip` |
 | Linux (x64, ARM64) | `.AppImage`, `.deb` or `.tar.gz` |
 
-Guides: [edit text in a PDF](https://open-pdf-editor.modakoda.com/edit-pdf-text/) · [redact](https://open-pdf-editor.modakoda.com/redact-pdf/) ·
-[sign](https://open-pdf-editor.modakoda.com/sign-pdf/) · [make a scan searchable](https://open-pdf-editor.modakoda.com/ocr-pdf/) ·
-[create a fillable form](https://open-pdf-editor.modakoda.com/fillable-pdf-form/) · [Linux](https://open-pdf-editor.modakoda.com/pdf-editor-linux/) ·
+Guides: [edit text in a PDF](https://open-pdf-editor.modakoda.com/edit-pdf-text/) ·
+[redact](https://open-pdf-editor.modakoda.com/redact-pdf/) ·
+[make a scan searchable](https://open-pdf-editor.modakoda.com/ocr-pdf/) ·
+[annotate](https://open-pdf-editor.modakoda.com/annotate-pdf/) ·
+[create a fillable form](https://open-pdf-editor.modakoda.com/fillable-pdf-form/) ·
+[merge](https://open-pdf-editor.modakoda.com/merge-pdf/) ·
+[split](https://open-pdf-editor.modakoda.com/split-pdf/) ·
+[page numbers](https://open-pdf-editor.modakoda.com/add-page-numbers-to-pdf/) ·
+[watermarks](https://open-pdf-editor.modakoda.com/add-watermark-to-pdf/) ·
+[sign](https://open-pdf-editor.modakoda.com/sign-pdf/) ·
+[passwords](https://open-pdf-editor.modakoda.com/password-protect-pdf/) ·
+[Windows](https://open-pdf-editor.modakoda.com/pdf-editor-windows/) ·
+[Mac](https://open-pdf-editor.modakoda.com/pdf-editor-mac/) ·
+[Linux](https://open-pdf-editor.modakoda.com/pdf-editor-linux/) ·
 [compared with Acrobat](https://open-pdf-editor.modakoda.com/acrobat-alternative/)
 
 Built with Electron, React and TypeScript. PDFs are rendered with [pdf.js](https://mozilla.github.io/pdf.js/)

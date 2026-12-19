@@ -20,6 +20,14 @@
 - [Sign a PDF](https://open-pdf-editor.modakoda.com/sign-pdf/): drawn or typed signatures and .p12/.pfx certificates
 - [Make a scanned PDF searchable](https://open-pdf-editor.modakoda.com/ocr-pdf/): offline OCR in English and Lithuanian
 - [Create a fillable PDF form](https://open-pdf-editor.modakoda.com/fillable-pdf-form/): field types and options
+- [Annotate a PDF](https://open-pdf-editor.modakoda.com/annotate-pdf/): highlights, sticky notes, shapes and drawing, and what other apps see
+- [Merge PDF files](https://open-pdf-editor.modakoda.com/merge-pdf/): combine files or some of their pages; what happens to forms, links and signatures
+- [Split a PDF or extract pages](https://open-pdf-editor.modakoda.com/split-pdf/): split by length or ranges, extract, delete and rotate pages
+- [Add page numbers](https://open-pdf-editor.modakoda.com/add-page-numbers-to-pdf/): formats, start number, leaving out the cover
+- [Add a watermark](https://open-pdf-editor.modakoda.com/add-watermark-to-pdf/): text watermarks, settings that work, removing one
+- [Add or remove a PDF password](https://open-pdf-editor.modakoda.com/password-protect-pdf/): AES-256, owner passwords and their limits
+- [PDF editor for Windows](https://open-pdf-editor.modakoda.com/pdf-editor-windows/): installer and portable version, compared with Edge and Word
+- [PDF editor for Mac](https://open-pdf-editor.modakoda.com/pdf-editor-mac/): Apple silicon and Intel, compared with Preview
 - [PDF editor for Linux](https://open-pdf-editor.modakoda.com/pdf-editor-linux/): AppImage, .deb and tar.gz, compared with Okular, LibreOffice Draw, Xournal++ and PDF4QT
 - [Adobe Acrobat alternative](https://open-pdf-editor.modakoda.com/acrobat-alternative/): what it covers and when Acrobat is the better choice
 

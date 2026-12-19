@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free PDF Editor for Windows 11 and 10, Open Source</title>
+<meta name="description" content="Edit PDF text, redact, sign, fill forms and run OCR on Windows 11 or 10. Free, open source and offline, as an installer or portable .exe, x64 and ARM64.">
+<link rel="canonical" href="https://open-pdf-editor.modakoda.com/pdf-editor-windows/">
+<meta property="og:title" content="Free PDF Editor for Windows 11 and 10, Open Source">
+<meta property="og:description" content="Edit PDF text, redact, sign, fill forms and run OCR on Windows 11 or 10. Free, open source and offline, as an installer or portable .exe, x64 and ARM64.">
+<meta property="og:url" content="https://open-pdf-editor.modakoda.com/pdf-editor-windows/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open PDF Editor">
+<meta property="og:image" content="https://open-pdf-editor.modakoda.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open PDF Editor with a proposal open and its existing title selected for editing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D3263A">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Open PDF Editor",
+      "item": "https://open-pdf-editor.modakoda.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF editor for Windows"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Apply a saved theme before first paint.
+  try { const t = localStorage.getItem('ope-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Open PDF Editor</a>
+    <nav class="nav-links" id="menu" popover aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="icon-btn nav-github" data-repo-link href="https://github.com/modakoda/open-pdf-editor" aria-label="Source code on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+      <a class="btn btn-primary nav-dl" href="/#download">Download</a>
+      <button class="icon-btn menu-btn" type="button" popovertarget="menu" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="guide" id="main">
+  <div class="wrap guide-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open PDF Editor</a><span aria-hidden="true">/</span><a href="/#guides">Guides</a></nav>
+    <h1>A free, open-source PDF editor for Windows 11 and 10</h1>
+    <p class="lede">Edge can show and mark up a PDF, and Word can convert one. Open PDF Editor changes the PDF itself, offline and without a subscription.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+      <a class="btn btn-ghost" href="/">See all features</a>
+    </div>
+    <p class="cta-note"><span data-version>MIT licensed</span> · <a href="/#download">Other platforms &amp; formats</a></p>
+  </div>
+
+  <figure class="wrap guide-shot">
+    <div class="window">
+      <img src="/screenshots/editor-light.webp" srcset="/screenshots/editor-light-1440.webp 1440w, /screenshots/editor-light.webp 2880w" sizes="(max-width: 1060px) calc(100vw - 32px), 980px" width="2880" height="1800" fetchpriority="high" alt="Open PDF Editor showing a three-page proposal with page thumbnails, editing tools and document actions.">
+    </div>
+    <figcaption>The same app and features on Windows, macOS and Linux.</figcaption>
+  </figure>
+
+  <div class="wrap guide-body">
+    <article class="prose">
+    <h2>Installer or portable?</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Download</th><th scope="col">Choose it when</th><th scope="col">Updates</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Installer</th><td>You want it in the Start menu and under “Open with” for PDF files</td><td>Downloaded in the background, installed when you quit</td></tr>
+        <tr><th scope="row">Portable .exe</th><td>You can't install software, or want to carry it on a USB stick</td><td>The app tells you when there's a new version</td></tr>
+      </tbody>
+    </table></div>
+    <p>Both come for x64 and ARM64 and need Windows 10 or later. Nearly every PC is x64. If yours has a Snapdragon processor, take ARM64. To check, look at Settings › System › About › System type. All files are in the <a href="/#download">download section</a>.</p>
+
+    <h2>If Windows shows a warning</h2>
+    <p>SmartScreen may say “Windows protected your PC”. It does that for apps without a paid signing certificate that it hasn't seen often. Click “More info”, then “Run anyway”.</p>
+    <p>If you'd rather check the file first, run this in PowerShell in your Downloads folder and compare the result with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/modakoda/open-pdf-editor/releases/latest">release page</a>:</p>
+    <pre><code>Get-FileHash .\open-pdf-editor-*.exe</code></pre>
+
+    <h2>Compared with Edge and Word</h2>
+    <p>You may already have what you need. Edge comes with Windows, and many PCs have Word.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">App</th><th scope="col">Good for</th><th scope="col">Keep in mind</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-pdf">Microsoft Edge</a></th><td>Reading, highlighting, drawing, short notes and simple forms</td><td>Doesn't change the text on the page</td></tr>
+        <tr><th scope="row"><a href="https://support.microsoft.com/en-us/office/edit-a-pdf-b2d1d729-6b79-499a-bcdb-233379c2f63a">Microsoft Word</a></th><td>Rewriting long passages of a PDF that is mostly text</td><td>Converts a copy to a Word document, so lines and pages can break in other places</td></tr>
+        <tr><th scope="row">Open PDF Editor</th><td>Changing a line, price or date and keeping the layout, plus redaction, forms, OCR and signatures</td><td>Edits text line by line, so it isn't made for rewriting whole pages</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Make it your default PDF app</h2>
+    <ol>
+      <li>Right-click a PDF and choose Open with › Choose another app.</li>
+      <li>Pick Open PDF Editor and click Always.</li>
+    </ol>
+
+    <h2>Common jobs</h2>
+    <ul>
+      <li><a href="/edit-pdf-text/">Change text</a> in a contract or an invoice</li>
+      <li><a href="/merge-pdf/">Merge several PDFs</a> or <a href="/split-pdf/">split one</a></li>
+      <li><a href="/ocr-pdf/">Make a scan searchable</a> without uploading it</li>
+      <li><a href="/password-protect-pdf/">Add or remove a password</a></li>
+    </ul>
+
+    <h2>Private and offline</h2>
+    <p>The app works without an internet connection, an account or a Microsoft sign-in. It only goes online to check for a new version, and you can turn that off in the Help menu. The code is on <a href="https://github.com/modakoda/open-pdf-editor">GitHub</a> under the MIT license.</p>
+    </article>
+    <aside class="get" aria-label="Download">
+      <img src="/icon.svg" alt="" width="48" height="48">
+      <strong>Open PDF Editor</strong>
+      <p>Free and open source. Works offline on Windows, macOS and Linux, with no account.</p>
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+    </aside>
+  </div>
+
+  <aside class="wrap related" aria-labelledby="related-title">
+    <h2 id="related-title">More guides</h2>
+        <ul class="links">
+          <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/merge-pdf/"><span><strong>Merge PDF files</strong>Combine several PDFs, or just some of their pages, into one.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/ocr-pdf/"><span><strong>Make a scanned PDF searchable</strong>Offline OCR that also lets you edit lines of the scan.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/acrobat-alternative/"><span><strong>Free Adobe Acrobat alternative</strong>What it replaces, and when Acrobat is still the better choice.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="26" height="26">Open PDF Editor</a>
+    <span>Built on pdf.js, pdf-lib, Tesseract and Electron. © 2026 <a class="credit" href="https://modakoda.com">Modakoda</a>.</span>
+    <nav aria-label="Footer">
+      <a data-repo-link href="https://github.com/modakoda/open-pdf-editor">GitHub</a>
+      <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
+      <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
+    </nav>
+    <nav class="footer-guides" aria-label="Guides">
+      <a href="/edit-pdf-text/">Edit text</a>
+      <a href="/redact-pdf/">Redact</a>
+      <a href="/ocr-pdf/">OCR</a>
+      <a href="/annotate-pdf/">Annotate</a>
+      <a href="/fillable-pdf-form/">Forms</a>
+      <a href="/merge-pdf/">Merge</a>
+      <a href="/split-pdf/">Split</a>
+      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+      <a href="/add-watermark-to-pdf/">Watermark</a>
+      <a href="/sign-pdf/">Sign</a>
+      <a href="/password-protect-pdf/">Passwords</a>
+      <a href="/pdf-editor-windows/">Windows</a>
+      <a href="/pdf-editor-mac/">Mac</a>
+      <a href="/pdf-editor-linux/">Linux</a>
+      <a href="/acrobat-alternative/">Acrobat alternative</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

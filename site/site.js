@@ -35,7 +35,8 @@
   // ---- Downloads: detect the visitor's system, link straight to the latest release's files ----
   const ua = navigator.userAgent
   const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ''
-  const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.mobile)
+  // iPads call themselves Macs, but no Mac has a touch screen.
+  const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(ua) && navigator.maxTouchPoints > 1)
   const os = mobile ? null : /Mac/i.test(plat + ua) ? 'mac' : /Win/i.test(plat + ua) ? 'win' : /Linux|X11|CrOS/i.test(plat + ua) ? 'linux' : null
   let arm = /arm|aarch64/i.test(ua)
   const OS_NAMES = { mac: 'macOS', win: 'Windows', linux: 'Linux' }
@@ -64,6 +65,19 @@
     document.querySelector(`.dl[data-os="${os}"]`)?.classList.add('current')
     updatePrimary()
   }
+  // Phones and tablets can't run the app, so the button sends the link to a computer instead.
+  if (mobile && navigator.share) {
+    for (const btn of primaryBtns) {
+      btn.querySelector('[data-dl-label]').textContent = 'Send link to my computer'
+      btn.querySelector('use').setAttribute('href', '#i-arrow')
+      btn.addEventListener('click', (e) => {
+        e.preventDefault()
+        navigator.share({ title: 'Open PDF Editor', url: 'https://open-pdf-editor.modakoda.com/' }).catch(() => { /* closed without sharing */ })
+      })
+    }
+  }
+  const versionNote = document.querySelector('[data-version]')
+  if (mobile && versionNote) versionNote.textContent = 'For Windows, macOS and Linux computers'
   // Chromium can tell ARM from x64; Intel Macs can't be told apart from Apple silicon in Safari.
   if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
     navigator.userAgentData.getHighEntropyValues(['architecture']).then((v) => { arm = v.architecture === 'arm'; updatePrimary() }).catch(() => {})
@@ -80,7 +94,7 @@
       const date = new Date(release.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
       const setText = (selector, text) => { const el = document.querySelector(selector); if (el) el.textContent = text }
       setText('[data-release-info]', `Latest: ${release.tag_name}, released ${date}.`)
-      setText('[data-version]', `${release.tag_name} · MIT licensed`)
+      if (!mobile) setText('[data-version]', `${release.tag_name} · MIT licensed`)
       updatePrimary()
     })
     .catch(() => { /* links stay on the Releases page */ })

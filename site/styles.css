@@ -62,9 +62,9 @@ a { color: inherit; }
 }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -.025em; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -.025em; white-space: nowrap; }
 .brand img { width: 30px; height: 30px; }
-.nav-links { display: flex; gap: 24px; margin-left: auto; }
+.nav-links { display: flex; gap: 24px; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
 .nav-links a:hover { color: var(--ink); }
 .nav-actions { display: flex; gap: 8px; align-items: center; }
@@ -80,7 +80,23 @@ a { color: inherit; }
   :root:not([data-theme="light"]) .theme-btn .sun { display: none; }
   :root:not([data-theme="light"]) .theme-btn .moon { display: block; }
 }
-@media (max-width: 760px) { .nav-links { display: none; } .nav-actions { margin-left: auto; } }
+.nav .nav-dl { height: 38px; padding: 0 16px; border-radius: 10px; font-size: 15px; }
+.menu-btn { display: none; }
+/* The links are a popover that the menu button opens on phones, and a plain row everywhere else. */
+@media (min-width: 761px) { .nav-links { position: static; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; color: inherit; border: 0; background: none; overflow: visible; } }
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .nav-links:popover-open {
+    display: grid; gap: 0; inset: 72px var(--gutter) auto; width: auto; margin: 0; padding: 8px; border: 1px solid var(--line-strong);
+    border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-lg);
+  }
+  .nav-links a { padding: 13px 14px; font-size: 17px; color: var(--ink); }
+  .nav-links a + a { border-top: 1px solid var(--line); }
+  .nav-actions { margin-left: auto; }
+  .menu-btn { display: inline-grid; }
+  .nav-github { display: none; }
+}
+@media (max-width: 480px) { .nav .nav-dl { display: none; } .nav .wrap { gap: 12px; } .nav .icon-btn { width: 44px; height: 44px; } }
 
 /* ---- Buttons ---- */
 .btn {

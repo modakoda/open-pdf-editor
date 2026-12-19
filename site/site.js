@@ -22,6 +22,10 @@
   addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 
+  // ---- Phone menu: close it once a link is picked ----
+  const menu = document.getElementById('menu')
+  menu.addEventListener('click', (e) => { if (e.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover() })
+
   // ---- Reveal on scroll ----
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }

@@ -154,6 +154,7 @@
         <p>Plenty of PDF tools only paint new things on top of the page. Open PDF Editor actually changes the page itself, so what you delete is gone, what you retype is real text, and what you sign stays verifiable.</p>
       </div>
 
+      <!-- The "sizes" of these three are their width times the zoom (--s), since only a part is shown. -->
       <article class="feature reveal">
         <div class="feature-text">
           <span class="num">01</span>
@@ -168,7 +169,7 @@
           <a class="more-link" href="/edit-pdf-text/">How to edit text in a PDF<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <button class="crop" type="button" style="--s:2;--ox:45%;--oy:50%" data-full="screenshots/retype.webp" data-caption="Retyping a line of the PDF's own text in place.">
-          <span class="window"><span class="viewport"><img src="screenshots/retype.webp" width="2880" height="1800" loading="lazy" alt="The line “Prepared for Harbor Lane Bakery · December 2026”, part of the original PDF, being retyped in place."></span></span>
+          <span class="window"><span class="viewport"><img src="screenshots/retype.webp" srcset="screenshots/retype-1440.webp 1440w, screenshots/retype.webp 2880w" sizes="(max-width: 900px) calc(200vw - 64px), 1280px" width="2880" height="1800" loading="lazy" alt="The line “Prepared for Harbor Lane Bakery · December 2026”, part of the original PDF, being retyped in place."></span></span>
           <span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full screenshot</span>
         </button>
       </article>
@@ -187,7 +188,7 @@
           <a class="more-link" href="/redact-pdf/">How to redact a PDF<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <button class="crop" type="button" style="--s:1.8;--ox:45%;--oy:57%" data-full="screenshots/redact.webp" data-caption="Prices marked for redaction. On save, the text under the mark is removed from the file.">
-          <span class="window"><span class="viewport"><img src="screenshots/redact.webp" width="2880" height="1800" loading="lazy" alt="A pricing table with the price column marked by the Redact tool."></span></span>
+          <span class="window"><span class="viewport"><img src="screenshots/redact.webp" srcset="screenshots/redact-1440.webp 1440w, screenshots/redact.webp 2880w" sizes="(max-width: 900px) calc(180vw - 57px), 1152px" width="2880" height="1800" loading="lazy" alt="A pricing table with the price column marked by the Redact tool."></span></span>
           <span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full screenshot</span>
         </button>
       </article>
@@ -207,7 +208,7 @@
           <a class="more-link" href="/sign-pdf/">How to sign a PDF<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <button class="crop" type="button" style="--s:1.6;--ox:48%;--oy:30%" data-full="screenshots/sign.webp" data-caption="A drawn signature placed on the signature line.">
-          <span class="window"><span class="viewport"><img src="screenshots/sign.webp" width="2880" height="1800" loading="lazy" alt="A hand-drawn signature placed above the signature line of a proposal."></span></span>
+          <span class="window"><span class="viewport"><img src="screenshots/sign.webp" srcset="screenshots/sign-1440.webp 1440w, screenshots/sign.webp 2880w" sizes="(max-width: 900px) calc(160vw - 51px), 1024px" width="2880" height="1800" loading="lazy" alt="A hand-drawn signature placed above the signature line of a proposal."></span></span>
           <span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full screenshot</span>
         </button>
       </article>

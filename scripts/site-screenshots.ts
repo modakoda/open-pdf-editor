@@ -219,12 +219,10 @@ async function launch(file: string, theme: 'light' | 'dark'): Promise<Launched> 
       const { data } = await cdp.send('Page.captureScreenshot', { format: 'webp', quality: 88 })
       writeFileSync(join(OUT, `${name}.webp`), Buffer.from(data, 'base64'))
       console.log(`wrote site/screenshots/${name}.webp`)
-      // The hero also gets a half-size copy for phones (its srcset in site/index.html).
-      if (name.startsWith('edit-content')) {
-        const half = await cdp.send('Page.captureScreenshot', { format: 'webp', quality: 88, clip: { x: 0, y: 0, ...SIZE, scale: 0.5 } })
-        writeFileSync(join(OUT, `${name}-1440.webp`), Buffer.from(half.data, 'base64'))
-        console.log(`wrote site/screenshots/${name}-1440.webp`)
-      }
+      // A half-size copy for phones (the srcset of the site's <img> elements).
+      const half = await cdp.send('Page.captureScreenshot', { format: 'webp', quality: 88, clip: { x: 0, y: 0, ...SIZE, scale: 0.5 } })
+      writeFileSync(join(OUT, `${name}-1440.webp`), Buffer.from(half.data, 'base64'))
+      console.log(`wrote site/screenshots/${name}-1440.webp`)
     },
     close: async () => {
       await app.evaluate(({ BrowserWindow, app: electronApp }) => {
@@ -345,24 +343,66 @@ async function sign(page: Page): Promise<void> {
   await page.mouse.wheel(0, 260)
 }
 
+/** The proposal's first page as a scan: one image, no text. */
+async function makeScan(proposal: string): Promise<Uint8Array> {
+  const { page, close } = await launch(proposal, 'light')
+  const url = await pageEl(page, 0).locator('canvas').first().evaluate((c) => (c as HTMLCanvasElement).toDataURL('image/png'))
+  await close()
+  const doc = await PDFDocument.create()
+  doc.addPage(A4).drawImage(await doc.embedPng(url), { x: 0, y: 0, width: A4[0], height: A4[1] })
+  return doc.save()
+}
+
+/** OCR: a scanned page after text recognition, with one recognized line selected. */
+async function ocr(page: Page): Promise<void> {
+  await zoomOut(page, 2)
+  await byTestId(page, 'notice-action').click()
+  const dialog = page.locator('[data-testid="dialog"][data-dialog="ocr"]')
+  await dialog.locator('[data-testid="ocr-lang-eng"]').check()
+  await dialog.locator('[data-testid="dialog-confirm"]').click()
+  await dialog.waitFor({ state: 'hidden', timeout: 90_000 })
+  await byTestId(page, 'tool-edit-content').click()
+  await page.locator('[data-testid="ocr-line"][title*="Harbor Lane Bakery has grown"]').first().click()
+}
+
+/** Forms: signature and date fields added to the acceptance page. */
+async function form(page: Page): Promise<void> {
+  await zoomOut(page, 1)
+  await page.locator('[data-testid="thumbnail"]').nth(2).click()
+  await page.waitForTimeout(800)
+  await page.mouse.move(700, 500)
+  await page.mouse.wheel(0, 260)
+  await byTestId(page, 'tool-form-design').click()
+  for (const x of [56, A4[0] - 56 - 210]) {
+    await byTestId(page, 'tool-field-signature').click()
+    await dragOnPage(page, 2, [x, 440], [x + 210, 480])
+    await byTestId(page, 'tool-field-text').click()
+    await dragOnPage(page, 2, [x + 28, 530], [x + 130, 548])
+  }
+}
+
 async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true })
   const dir = mkdtempSync(join(tmpdir(), 'ope-site-doc-'))
   const file = join(dir, 'Brightwater proposal.pdf')
   writeFileSync(file, await makeProposal())
-  const scenes: [string, 'light' | 'dark', (page: Page) => Promise<void>][] = [
+  const only = process.argv[2]
+  const scan = join(dir, 'Scanned proposal.pdf')
+  if (!only || only === 'ocr') writeFileSync(scan, await makeScan(file))
+  const scenes: [string, 'light' | 'dark', (page: Page) => Promise<void>, string?][] = [
     ['edit-content', 'light', editContent],
     ['edit-content-dark', 'dark', editContent],
     ['editor-light', 'light', async () => {}],
     ['editor-dark', 'dark', async () => {}],
     ['retype', 'light', retype],
     ['redact', 'light', redact],
-    ['sign', 'light', sign]
+    ['sign', 'light', sign],
+    ['ocr', 'light', ocr, scan],
+    ['form', 'light', form]
   ]
-  const only = process.argv[2]
-  for (const [name, theme, scene] of scenes) {
+  for (const [name, theme, scene, source] of scenes) {
     if (only && only !== name) continue
-    const { page, shot, close } = await launch(file, theme)
+    const { page, shot, close } = await launch(source ?? file, theme)
     try {
       await scene(page)
       await shot(name)

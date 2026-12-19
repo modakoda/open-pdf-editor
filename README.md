@@ -204,6 +204,7 @@ site/          website (plain HTML, one folder per guide), published to GitHub P
 
 The site's screenshots come from the real app: `npm run build`, then
 `node scripts/site-screenshots.ts` (or `node scripts/site-screenshots.ts <scene>` for one).
+`node scripts/site-share-images.ts` makes the link preview image of each page.
 
 ## License
 

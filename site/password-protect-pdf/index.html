@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password-Protect a PDF or Remove Its Password for Free</title>
+<meta name="description" content="Add a password to a PDF with AES-256 encryption, or remove one you know. Free and offline, so neither the file nor the password leaves your computer.">
+<link rel="canonical" href="https://open-pdf-editor.modakoda.com/password-protect-pdf/">
+<meta property="og:title" content="Password-Protect a PDF or Remove Its Password for Free">
+<meta property="og:description" content="Add a password to a PDF with AES-256 encryption, or remove one you know. Free and offline, so neither the file nor the password leaves your computer.">
+<meta property="og:url" content="https://open-pdf-editor.modakoda.com/password-protect-pdf/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open PDF Editor">
+<meta property="og:image" content="https://open-pdf-editor.modakoda.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open PDF Editor with a proposal open and its existing title selected for editing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D3263A">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Open PDF Editor",
+      "item": "https://open-pdf-editor.modakoda.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Add or remove a password"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Apply a saved theme before first paint.
+  try { const t = localStorage.getItem('ope-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Open PDF Editor</a>
+    <nav class="nav-links" id="menu" popover aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="icon-btn nav-github" data-repo-link href="https://github.com/modakoda/open-pdf-editor" aria-label="Source code on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+      <a class="btn btn-primary nav-dl" href="/#download">Download</a>
+      <button class="icon-btn menu-btn" type="button" popovertarget="menu" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="guide" id="main">
+  <div class="wrap guide-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open PDF Editor</a><span aria-hidden="true">/</span><a href="/#guides">Guides</a></nav>
+    <h1>How to password-protect a PDF, or remove a password</h1>
+    <p class="lede">Encrypt a PDF so it opens only with a password, or take the password off a file you can open. The file and the password stay on your computer.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+      <a class="btn btn-ghost" href="/">See all features</a>
+    </div>
+    <p class="cta-note"><span data-version>MIT licensed</span> · <a href="/#download">Other platforms &amp; formats</a></p>
+  </div>
+
+  <figure class="wrap guide-shot">
+    <div class="window">
+      <img src="/screenshots/password.webp" srcset="/screenshots/password-1440.webp 1440w, /screenshots/password.webp 2880w" sizes="(max-width: 1060px) calc(100vw - 32px), 980px" width="2880" height="1800" fetchpriority="high" alt="The Password and security dialog in Open PDF Editor with a password typed in twice.">
+    </div>
+    <figcaption>The file is encrypted the next time you save it.</figcaption>
+  </figure>
+
+  <div class="wrap guide-body">
+    <article class="prose">
+    <h2>Add a password to a PDF</h2>
+    <ol class="steps">
+      <li><strong>Open the PDF</strong> and click Security in the toolbar, or choose Document › Security….</li>
+      <li><strong>Tick “Require a password to open this document”</strong> and type the password twice.</li>
+      <li><strong>Click Apply, then save.</strong> Use Save As if you want to keep a copy without a password.</li>
+    </ol>
+    <p>The file is encrypted with AES-256. Current PDF readers on computers and phones can open it once they have the password. Readers from before about 2010 may not.</p>
+    <p class="note">Keep the password somewhere safe. Nobody can recover it, including us.</p>
+
+    <h2>Remove a password from a PDF</h2>
+    <ol>
+      <li>Open the file and type its password.</li>
+      <li>Click Security and clear the “Require a password” box.</li>
+      <li>Click Apply and save. The new file opens without a password.</li>
+    </ol>
+    <p>You need to know the password. The app doesn't guess or crack passwords.</p>
+
+    <h2>What the owner password is for</h2>
+    <p>A PDF can have two passwords. The normal one opens the file. The owner password is optional, and it gives full rights to a file that limits things like printing or copying.</p>
+    <p>If a PDF already has such limits, Open PDF Editor keeps them when you save. It can't add new limits. They're a weak protection anyway, since it's up to each PDF app to respect them.</p>
+
+    <h2>Choose a password that holds up</h2>
+    <ul>
+      <li>Length matters most. Four or five random words are strong and easy to read out over the phone.</li>
+      <li>Send the password separately. If the PDF goes by email, send the password by text message or tell the person.</li>
+      <li>Don't use a birthday or an invoice number. The person who finds the file may know those too.</li>
+    </ul>
+
+    <h2>What a password doesn't do</h2>
+    <ul>
+      <li>Anyone who can open the file can also copy, print or pass it on. If part of it must stay private, <a href="/redact-pdf/">redact that part</a> first.</li>
+      <li>The file name isn't encrypted.</li>
+      <li>A password-protected PDF can't be <a href="/sign-pdf/">signed with a certificate</a> in this app. </li>
+      <li>PDF/A files, used for archiving, stop being PDF/A once they have a password. The format doesn't allow encryption.</li>
+    </ul>
+    </article>
+    <aside class="get" aria-label="Download">
+      <img src="/icon.svg" alt="" width="48" height="48">
+      <strong>Open PDF Editor</strong>
+      <p>Free and open source. Works offline on Windows, macOS and Linux, with no account.</p>
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+    </aside>
+  </div>
+
+  <aside class="wrap related" aria-labelledby="related-title">
+    <h2 id="related-title">More guides</h2>
+        <ul class="links">
+          <li><a href="/redact-pdf/"><span><strong>Redact a PDF properly</strong>Remove names and numbers from the file instead of covering them.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/sign-pdf/"><span><strong>Sign a PDF</strong>By hand, or with a .p12 / .pfx certificate.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/merge-pdf/"><span><strong>Merge PDF files</strong>Combine several PDFs, or just some of their pages, into one.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/split-pdf/"><span><strong>Split a PDF or extract pages</strong>Cut a PDF into parts, save a few pages, or delete some.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="26" height="26">Open PDF Editor</a>
+    <span>Built on pdf.js, pdf-lib, Tesseract and Electron. © 2026 <a class="credit" href="https://modakoda.com">Modakoda</a>.</span>
+    <nav aria-label="Footer">
+      <a data-repo-link href="https://github.com/modakoda/open-pdf-editor">GitHub</a>
+      <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
+      <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
+    </nav>
+    <nav class="footer-guides" aria-label="Guides">
+      <a href="/edit-pdf-text/">Edit text</a>
+      <a href="/redact-pdf/">Redact</a>
+      <a href="/ocr-pdf/">OCR</a>
+      <a href="/fillable-pdf-form/">Forms</a>
+      <a href="/merge-pdf/">Merge</a>
+      <a href="/split-pdf/">Split</a>
+      <a href="/sign-pdf/">Sign</a>
+      <a href="/password-protect-pdf/">Passwords</a>
+      <a href="/pdf-editor-linux/">Linux</a>
+      <a href="/acrobat-alternative/">Acrobat alternative</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

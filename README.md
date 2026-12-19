@@ -1,7 +1,24 @@
 # Open PDF Editor
 
-A free, open-source desktop PDF editor for **Windows, macOS and Linux**.
-Website and downloads: **[open-pdf-editor.modakoda.com](https://open-pdf-editor.modakoda.com/)**
+A free, open-source desktop PDF editor for **Windows, macOS and Linux**. Edit the text that is
+already in a PDF, redact, fill and create forms, run OCR and sign, all offline.
+
+**[Download](https://github.com/modakoda/open-pdf-editor/releases/latest)** · **[Website](https://open-pdf-editor.modakoda.com/)** · **[Guides](https://open-pdf-editor.modakoda.com/#guides)**
+
+[![Open PDF Editor with a title that was already in the PDF selected for editing](site/screenshots/edit-content-1440.webp)](https://open-pdf-editor.modakoda.com/)
+
+## Download
+
+| System | Files on the [latest release](https://github.com/modakoda/open-pdf-editor/releases/latest) |
+| --- | --- |
+| Windows (x64, ARM64) | Installer (`win-setup`) or portable `.exe` (`win-portable`) |
+| macOS (Apple silicon, Intel) | `.dmg` or `.zip` |
+| Linux (x64, ARM64) | `.AppImage`, `.deb` or `.tar.gz` |
+
+Guides: [edit text in a PDF](https://open-pdf-editor.modakoda.com/edit-pdf-text/) · [redact](https://open-pdf-editor.modakoda.com/redact-pdf/) ·
+[sign](https://open-pdf-editor.modakoda.com/sign-pdf/) · [make a scan searchable](https://open-pdf-editor.modakoda.com/ocr-pdf/) ·
+[create a fillable form](https://open-pdf-editor.modakoda.com/fillable-pdf-form/) · [Linux](https://open-pdf-editor.modakoda.com/pdf-editor-linux/) ·
+[compared with Acrobat](https://open-pdf-editor.modakoda.com/acrobat-alternative/)
 
 Built with Electron, React and TypeScript. PDFs are rendered with [pdf.js](https://mozilla.github.io/pdf.js/)
 and written with [pdf-lib](https://github.com/cantoo-scribe/pdf-lib) (the maintained `@cantoo/pdf-lib` fork,
@@ -94,7 +111,7 @@ drag and drop, "Open With" / file associations, recent files, unsaved-changes pr
 - OCR quality depends on the scan (about 300 dpi, straight, clear print works best). Only English and
   Lithuanian recognition data are bundled; text in other languages is recognized less accurately.
 
-## Download / build
+## Build from source
 
 Requires Node.js 22.12+ (24 recommended).
 
@@ -170,7 +187,8 @@ src/shared     IPC contract
 tests/         core, renderer and e2e tests, fixture PDFs
 resources/     bundled fonts
 scripts/       asset copying (pdf.js resources, OCR engine and language data)
-site/          landing page, published to GitHub Pages by .github/workflows/pages.yml
+site/          website (plain HTML, one folder per guide), published to GitHub Pages by
+               .github/workflows/pages.yml; list new pages in site/sitemap.xml
 ```
 
 The site's screenshots come from the real app: `npm run build`, then

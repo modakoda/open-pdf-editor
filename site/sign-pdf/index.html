@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Sign a PDF for Free, by Hand or With a Certificate</title>
+<meta name="description" content="Draw or type a signature, or sign with your own .p12 or .pfx certificate (PAdES). Free and offline on Windows, macOS and Linux, with no account or upload.">
+<link rel="canonical" href="https://open-pdf-editor.modakoda.com/sign-pdf/">
+<meta property="og:title" content="How to Sign a PDF for Free, by Hand or With a Certificate">
+<meta property="og:description" content="Draw or type a signature, or sign with your own .p12 or .pfx certificate (PAdES). Free and offline on Windows, macOS and Linux, with no account or upload.">
+<meta property="og:url" content="https://open-pdf-editor.modakoda.com/sign-pdf/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open PDF Editor">
+<meta property="og:image" content="https://open-pdf-editor.modakoda.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open PDF Editor with a proposal open and its existing title selected for editing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D3263A">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Open PDF Editor",
+      "item": "https://open-pdf-editor.modakoda.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Sign a PDF"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Apply a saved theme before first paint.
+  try { const t = localStorage.getItem('ope-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Open PDF Editor</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/#features">Features</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#download">Download</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#guides">Guides</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="icon-btn" data-repo-link href="https://github.com/modakoda/open-pdf-editor" aria-label="Source code on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main class="guide">
+  <div class="wrap guide-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open PDF Editor</a><span aria-hidden="true">/</span><a href="/#guides">Guides</a></nav>
+    <h1>How to sign a PDF, by hand or with a certificate</h1>
+    <p class="lede">Put a drawn or typed signature on the line, or sign with your own certificate so others can check that nothing changed. Both work offline.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+      <a class="btn btn-ghost" href="/">See all features</a>
+    </div>
+    <p class="cta-note"><span data-version>MIT licensed</span> · <a href="/#download">Other platforms &amp; formats</a></p>
+  </div>
+
+  <figure class="wrap guide-shot">
+    <div class="window">
+      <img src="/screenshots/sign.webp" srcset="/screenshots/sign-1440.webp 1440w, /screenshots/sign.webp 2880w" sizes="(max-width: 1060px) calc(100vw - 32px), 980px" width="2880" height="1800" fetchpriority="high" alt="A hand-drawn signature placed above the signature line of a proposal in Open PDF Editor.">
+    </div>
+    <figcaption>A drawn signature placed on the signature line.</figcaption>
+  </figure>
+
+  <div class="wrap guide-body">
+    <article class="prose">
+    <h2>Which kind of signature do you need?</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col"></th><th scope="col">Drawn or typed</th><th scope="col">Certificate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What it is</th><td>A picture of your signature on the page</td><td>A cryptographic signature stored in the file</td></tr>
+        <tr><th scope="row">Shows later changes</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">What you need</th><td>Nothing</td><td>A .p12 or .pfx file and its password</td></tr>
+        <tr><th scope="row">Typical use</th><td>Everyday forms and letters</td><td>Contracts and filings that ask for a digital signature</td></tr>
+      </tbody>
+    </table></div>
+    <p>If someone sent you the document, ask which kind they accept. The rules differ between countries and types of contract.</p>
+
+    <h2>Add a drawn or typed signature</h2>
+    <ol class="steps">
+      <li><strong>Open the PDF</strong> and press <kbd>S</kbd> for the Signature tool.</li>
+      <li><strong>Draw your signature</strong> with a mouse, trackpad or pen, or switch to Type and enter your name.</li>
+      <li><strong>Click the page</strong> where it belongs, then drag to move or resize it.</li>
+      <li><strong>Save the file.</strong></li>
+    </ol>
+
+    <h2>Sign with a .p12 or .pfx certificate</h2>
+    <ol class="steps">
+      <li><strong>Choose Document › Sign Digitally</strong> and pick your certificate file.</li>
+      <li><strong>Enter its password and click Unlock.</strong> The password is used once and isn't stored.</li>
+      <li><strong>Choose where the signature goes:</strong> an empty signature field in the document, or a new box you draw on a page.</li>
+      <li><strong>Add details if you like:</strong> reason, location, contact, the date and a handwritten signature.</li>
+      <li><strong>Save the signed copy.</strong></li>
+    </ol>
+    <p>Signatures follow PAdES baseline B-B with SHA-256, and both RSA and ECDSA keys work. If you haven't changed the file since opening it, signatures that were already there stay valid.</p>
+
+    <h2>Check the signatures on a PDF</h2>
+    <p>Open a signed file and the Signatures tab lists who signed, when, for what reason, and whether the file changed afterwards.</p>
+
+    <h2>Limits to know about</h2>
+    <ul>
+      <li>Certificates aren't checked against trusted authorities or revocation lists, so signers show as “Identity not verified”. Confirm who signed another way.</li>
+      <li>Signing doesn't add a trusted timestamp. The time comes from your computer.</li>
+      <li>Password-protected PDFs can't be signed with a certificate. Remove the password first.</li>
+      <li>Certificates on smart cards and USB tokens aren't supported, only .p12 and .pfx files.</li>
+    </ul>
+    </article>
+    <aside class="get" aria-label="Download">
+      <img src="/icon.svg" alt="" width="48" height="48">
+      <strong>Open PDF Editor</strong>
+      <p>Free and open source. Works offline on Windows, macOS and Linux, with no account.</p>
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+    </aside>
+  </div>
+
+  <aside class="wrap related" aria-labelledby="related-title">
+    <h2 id="related-title">More guides</h2>
+        <ul class="links">
+          <li><a href="/fillable-pdf-form/"><span><strong>Create a fillable PDF form</strong>Add text fields, checkboxes, dropdowns and signature fields.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/redact-pdf/"><span><strong>Redact a PDF properly</strong>Remove names and numbers from the file instead of covering them.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/pdf-editor-linux/"><span><strong>PDF editor for Linux</strong>AppImage, .deb and tar.gz, and how it compares with Okular and Draw.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="26" height="26">Open PDF Editor</a>
+    <span>Built on pdf.js, pdf-lib, Tesseract and Electron. © 2026 <a class="credit" href="https://modakoda.com">Modakoda</a>.</span>
+    <nav aria-label="Footer">
+      <a data-repo-link href="https://github.com/modakoda/open-pdf-editor">GitHub</a>
+      <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
+      <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
+    </nav>
+    <nav class="footer-guides" aria-label="Guides">
+      <a href="/edit-pdf-text/">Edit text</a>
+      <a href="/redact-pdf/">Redact</a>
+      <a href="/sign-pdf/">Sign</a>
+      <a href="/ocr-pdf/">OCR</a>
+      <a href="/fillable-pdf-form/">Forms</a>
+      <a href="/pdf-editor-linux/">Linux</a>
+      <a href="/acrobat-alternative/">Acrobat alternative</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

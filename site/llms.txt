@@ -13,6 +13,16 @@
 - Annotations, watermarks, page numbers, AES-256 password protection
 - Free alternative to Adobe Acrobat for everyday editing, including on Linux
 
+## Guides
+
+- [Edit text in a PDF](https://open-pdf-editor.modakoda.com/edit-pdf-text/): change text that is already on the page, and why covering it is not the same
+- [Redact a PDF](https://open-pdf-editor.modakoda.com/redact-pdf/): remove content from the file, what is removed, how to check the result
+- [Sign a PDF](https://open-pdf-editor.modakoda.com/sign-pdf/): drawn or typed signatures and .p12/.pfx certificates
+- [Make a scanned PDF searchable](https://open-pdf-editor.modakoda.com/ocr-pdf/): offline OCR in English and Lithuanian
+- [Create a fillable PDF form](https://open-pdf-editor.modakoda.com/fillable-pdf-form/): field types and options
+- [PDF editor for Linux](https://open-pdf-editor.modakoda.com/pdf-editor-linux/): AppImage, .deb and tar.gz, compared with Okular, LibreOffice Draw, Xournal++ and PDF4QT
+- [Adobe Acrobat alternative](https://open-pdf-editor.modakoda.com/acrobat-alternative/): what it covers and when Acrobat is the better choice
+
 ## Links
 
 - [Website](https://open-pdf-editor.modakoda.com/)

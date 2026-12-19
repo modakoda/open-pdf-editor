@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://open-pdf-editor.modakoda.com/</loc></url>
+  <url><loc>https://open-pdf-editor.modakoda.com/edit-pdf-text/</loc></url>
+  <url><loc>https://open-pdf-editor.modakoda.com/redact-pdf/</loc></url>
+  <url><loc>https://open-pdf-editor.modakoda.com/sign-pdf/</loc></url>
+  <url><loc>https://open-pdf-editor.modakoda.com/ocr-pdf/</loc></url>
+  <url><loc>https://open-pdf-editor.modakoda.com/fillable-pdf-form/</loc></url>
+  <url><loc>https://open-pdf-editor.modakoda.com/pdf-editor-linux/</loc></url>
+  <url><loc>https://open-pdf-editor.modakoda.com/acrobat-alternative/</loc></url>
 </urlset>

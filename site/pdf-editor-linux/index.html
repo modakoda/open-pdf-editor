@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free PDF Editor for Linux: AppImage, .deb, x64 and ARM64</title>
+<meta name="description" content="Edit existing text, redact, sign, fill forms and run OCR on Linux. Free and open source, as an AppImage, .deb or tar.gz, for x64 and ARM64 computers.">
+<link rel="canonical" href="https://open-pdf-editor.modakoda.com/pdf-editor-linux/">
+<meta property="og:title" content="Free PDF Editor for Linux: AppImage, .deb, x64 and ARM64">
+<meta property="og:description" content="Edit existing text, redact, sign, fill forms and run OCR on Linux. Free and open source, as an AppImage, .deb or tar.gz, for x64 and ARM64 computers.">
+<meta property="og:url" content="https://open-pdf-editor.modakoda.com/pdf-editor-linux/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open PDF Editor">
+<meta property="og:image" content="https://open-pdf-editor.modakoda.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open PDF Editor with a proposal open and its existing title selected for editing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D3263A">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Open PDF Editor",
+      "item": "https://open-pdf-editor.modakoda.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF editor for Linux"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Apply a saved theme before first paint.
+  try { const t = localStorage.getItem('ope-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Open PDF Editor</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/#features">Features</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#download">Download</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#guides">Guides</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="icon-btn" data-repo-link href="https://github.com/modakoda/open-pdf-editor" aria-label="Source code on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main class="guide">
+  <div class="wrap guide-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open PDF Editor</a><span aria-hidden="true">/</span><a href="/#guides">Guides</a></nav>
+    <h1>A free PDF editor for Linux that edits existing text</h1>
+    <p class="lede">Most PDF apps on Linux read or annotate. Open PDF Editor also changes the text on the page, redacts, signs and runs OCR, without Wine or a browser.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+      <a class="btn btn-ghost" href="/">See all features</a>
+    </div>
+    <p class="cta-note"><span data-version>MIT licensed</span> · <a href="/#download">Other platforms &amp; formats</a></p>
+  </div>
+
+  <figure class="wrap guide-shot">
+    <div class="window">
+      <img src="/screenshots/editor-light.webp" srcset="/screenshots/editor-light-1440.webp 1440w, /screenshots/editor-light.webp 2880w" sizes="(max-width: 1060px) calc(100vw - 32px), 980px" width="2880" height="1800" fetchpriority="high" alt="Open PDF Editor showing a three-page proposal with page thumbnails, editing tools and document actions.">
+    </div>
+    <figcaption>The same app and features on Linux, Windows and macOS.</figcaption>
+  </figure>
+
+  <div class="wrap guide-body">
+    <article class="prose">
+    <h2>Install it on Linux</h2>
+    <p>Get a file from the <a href="/#download">download section</a> or from <a href="https://github.com/modakoda/open-pdf-editor/releases/latest">GitHub Releases</a>. If you aren't sure which one, run <code>uname -m</code>: <code>x86_64</code> means x64, <code>aarch64</code> means ARM64.</p>
+    <h3>AppImage, for any distribution</h3>
+    <pre><code>chmod +x open-pdf-editor-*.AppImage
+./open-pdf-editor-*.AppImage</code></pre>
+    <p>The AppImage updates itself. If it says that FUSE is missing, install your distribution's FUSE 2 package or use another format.</p>
+    <h3>.deb, for Debian, Ubuntu, Mint and Pop!_OS</h3>
+    <pre><code>sudo apt install ./open-pdf-editor_*.deb</code></pre>
+    <p>This adds the app to your menu and to “Open With” for PDF files. The app tells you when there's a new version to download.</p>
+    <h3>tar.gz, without installing</h3>
+    <p>Unpack it anywhere and run <code>open-pdf-editor</code> from the folder.</p>
+
+    <h2>How it compares with other Linux PDF apps</h2>
+    <p>These are good, free tools, and you may want more than one of them.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">App</th><th scope="col">Best at</th><th scope="col">Keep in mind</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Open PDF Editor</th><td>Editing text and images already on the page, redaction, forms, signatures and OCR in one app</td><td>A young project built on Electron, so it's a bigger download than a native viewer</td></tr>
+        <tr><th scope="row"><a href="https://okular.kde.org/">Okular</a></th><td>Reading, annotating and signing, with close KDE integration</td><td>A document viewer, not an editor for the page's own text</td></tr>
+        <tr><th scope="row"><a href="https://www.libreoffice.org/discover/draw/">LibreOffice Draw</a></th><td>Reworking a page's layout by hand</td><td>Opens the PDF as a drawing and exports a new one, so fonts and spacing can shift</td></tr>
+        <tr><th scope="row"><a href="https://xournalpp.github.io/">Xournal++</a></th><td>Handwritten notes on top of a PDF, with a pen or tablet</td><td>The PDF stays in the background and isn't edited</td></tr>
+        <tr><th scope="row"><a href="https://github.com/JakubMelka/PDF4QT">PDF4QT</a></th><td>A native toolkit with redaction, signing and OCR</td><td>Linux and Windows only, if you also need a Mac version</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Common jobs</h2>
+    <ul>
+      <li><a href="/edit-pdf-text/">Change a line of text</a> in a contract or invoice</li>
+      <li><a href="/sign-pdf/">Sign with a .p12 certificate</a> and check signatures you receive</li>
+      <li><a href="/ocr-pdf/">Make a scan searchable</a></li>
+      <li><a href="/redact-pdf/">Redact private details</a> before you share a file</li>
+    </ul>
+
+    <h2>Open source, and quiet</h2>
+    <p>The code is on <a href="https://github.com/modakoda/open-pdf-editor">GitHub</a> under the MIT license, and you can build the app yourself with Node.js. Its only network request is the update check, which you can turn off in the Help menu.</p>
+    <p>For Chinese, Japanese, Korean, Thai and Devanagari text the app uses fonts installed on your system, so install a Noto package if those characters don't show up.</p>
+    </article>
+    <aside class="get" aria-label="Download">
+      <img src="/icon.svg" alt="" width="48" height="48">
+      <strong>Open PDF Editor</strong>
+      <p>Free and open source. Works offline on Windows, macOS and Linux, with no account.</p>
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+    </aside>
+  </div>
+
+  <aside class="wrap related" aria-labelledby="related-title">
+    <h2 id="related-title">More guides</h2>
+        <ul class="links">
+          <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/sign-pdf/"><span><strong>Sign a PDF</strong>By hand, or with a .p12 / .pfx certificate.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/ocr-pdf/"><span><strong>Make a scanned PDF searchable</strong>Offline OCR that also lets you edit lines of the scan.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/acrobat-alternative/"><span><strong>Free Adobe Acrobat alternative</strong>What it replaces, and when Acrobat is still the better choice.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="26" height="26">Open PDF Editor</a>
+    <span>Built on pdf.js, pdf-lib, Tesseract and Electron. © 2026 <a class="credit" href="https://modakoda.com">Modakoda</a>.</span>
+    <nav aria-label="Footer">
+      <a data-repo-link href="https://github.com/modakoda/open-pdf-editor">GitHub</a>
+      <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
+      <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
+    </nav>
+    <nav class="footer-guides" aria-label="Guides">
+      <a href="/edit-pdf-text/">Edit text</a>
+      <a href="/redact-pdf/">Redact</a>
+      <a href="/sign-pdf/">Sign</a>
+      <a href="/ocr-pdf/">OCR</a>
+      <a href="/fillable-pdf-form/">Forms</a>
+      <a href="/pdf-editor-linux/">Linux</a>
+      <a href="/acrobat-alternative/">Acrobat alternative</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

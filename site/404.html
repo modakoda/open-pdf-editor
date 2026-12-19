@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Open PDF Editor</title>
+<meta name="description" content="This page does not exist.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#D3263A">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Apply a saved theme before first paint.
+  try { const t = localStorage.getItem('ope-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Open PDF Editor</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/#features">Features</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#download">Download</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#guides">Guides</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="icon-btn" data-repo-link href="https://github.com/modakoda/open-pdf-editor" aria-label="Source code on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main class="guide">
+  <div class="wrap guide-head">
+    <h1>Page not found</h1>
+    <p class="lede">This address doesn't exist, or it has moved. You can download the app or go to one of the guides below.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-dl="primary" href="/#download"><svg class="icon"><use href="#i-download"/></svg><span data-dl-label>Download for free</span></a>
+      <a class="btn btn-ghost" href="/">Go to the home page</a>
+    </div>
+  </div>
+  <aside class="wrap related" aria-labelledby="related-title">
+    <h2 id="related-title">Guides</h2>
+        <ul class="links">
+          <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/redact-pdf/"><span><strong>Redact a PDF properly</strong>Remove names and numbers from the file instead of covering them.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/sign-pdf/"><span><strong>Sign a PDF</strong>By hand, or with a .p12 / .pfx certificate.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/ocr-pdf/"><span><strong>Make a scanned PDF searchable</strong>Offline OCR that also lets you edit lines of the scan.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/fillable-pdf-form/"><span><strong>Create a fillable PDF form</strong>Add text fields, checkboxes, dropdowns and signature fields.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/pdf-editor-linux/"><span><strong>PDF editor for Linux</strong>AppImage, .deb and tar.gz, and how it compares with Okular and Draw.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/acrobat-alternative/"><span><strong>Free Adobe Acrobat alternative</strong>What it replaces, and when Acrobat is still the better choice.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="26" height="26">Open PDF Editor</a>
+    <span>Built on pdf.js, pdf-lib, Tesseract and Electron. © 2026 <a class="credit" href="https://modakoda.com">Modakoda</a>.</span>
+    <nav aria-label="Footer">
+      <a data-repo-link href="https://github.com/modakoda/open-pdf-editor">GitHub</a>
+      <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
+      <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
+    </nav>
+    <nav class="footer-guides" aria-label="Guides">
+      <a href="/edit-pdf-text/">Edit text</a>
+      <a href="/redact-pdf/">Redact</a>
+      <a href="/sign-pdf/">Sign</a>
+      <a href="/ocr-pdf/">OCR</a>
+      <a href="/fillable-pdf-form/">Forms</a>
+      <a href="/pdf-editor-linux/">Linux</a>
+      <a href="/acrobat-alternative/">Acrobat alternative</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

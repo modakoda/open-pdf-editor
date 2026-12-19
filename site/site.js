@@ -48,12 +48,13 @@
   const PRIMARY = { mac: () => 'mac-arm64-dmg', win: () => arm ? 'win-arm64-setup' : 'win-x64-setup', linux: () => arm ? 'linux-arm64-appimage' : 'linux-x64-appimage' }
   const assetUrls = {}
 
-  const primaryBtn = document.querySelector('[data-dl="primary"]')
-  const downloads = primaryBtn.href // the download section, until the release's files are known
+  const primaryBtns = document.querySelectorAll('[data-dl="primary"]')
   const updatePrimary = () => {
     if (!os) return
-    primaryBtn.querySelector('[data-dl-label]').textContent = 'Download for ' + OS_NAMES[os]
-    primaryBtn.href = assetUrls[PRIMARY[os]()] || downloads
+    for (const btn of primaryBtns) {
+      btn.querySelector('[data-dl-label]').textContent = 'Download for ' + OS_NAMES[os]
+      btn.href = assetUrls[PRIMARY[os]()] || '/#download'
+    }
   }
   if (os) {
     document.querySelector(`.dl[data-os="${os}"]`)?.classList.add('current')

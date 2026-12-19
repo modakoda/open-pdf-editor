@@ -98,8 +98,18 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#add-a-password-to-a-pdf">Add a password to a PDF</a></li>
+        <li><a href="#remove-a-password-from-a-pdf">Remove a password from a PDF</a></li>
+        <li><a href="#what-the-owner-password-is-for">What the owner password is for</a></li>
+        <li><a href="#choose-a-password-that-holds-up">Choose a password that holds up</a></li>
+        <li><a href="#what-a-password-doesnt-do">What a password doesn't do</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Add a password to a PDF</h2>
+    <h2 id="add-a-password-to-a-pdf">Add a password to a PDF</h2>
     <ol class="steps">
       <li><strong>Open the PDF</strong> and click Security in the toolbar, or choose Document › Security….</li>
       <li><strong>Tick “Require a password to open this document”</strong> and type the password twice.</li>
@@ -108,7 +118,7 @@
     <p>The file is encrypted with AES-256. Current PDF readers on computers and phones can open it once they have the password. Readers from before about 2010 may not.</p>
     <p class="note">Keep the password somewhere safe. Nobody can recover it, including us.</p>
 
-    <h2>Remove a password from a PDF</h2>
+    <h2 id="remove-a-password-from-a-pdf">Remove a password from a PDF</h2>
     <ol>
       <li>Open the file and type its password.</li>
       <li>Click Security and clear the “Require a password” box.</li>
@@ -116,18 +126,18 @@
     </ol>
     <p>You need to know the password. The app doesn't guess or crack passwords.</p>
 
-    <h2>What the owner password is for</h2>
+    <h2 id="what-the-owner-password-is-for">What the owner password is for</h2>
     <p>A PDF can have two passwords. The normal one opens the file. The owner password is optional, and it gives full rights to a file that limits things like printing or copying.</p>
     <p>If a PDF already has such limits, Open PDF Editor keeps them when you save. It can't add new limits. They're a weak protection anyway, since it's up to each PDF app to respect them.</p>
 
-    <h2>Choose a password that holds up</h2>
+    <h2 id="choose-a-password-that-holds-up">Choose a password that holds up</h2>
     <ul>
       <li>Length matters most. Four or five random words are strong and easy to read out over the phone.</li>
       <li>Send the password separately. If the PDF goes by email, send the password by text message or tell the person.</li>
       <li>Don't use a birthday or an invoice number. The person who finds the file may know those too.</li>
     </ul>
 
-    <h2>What a password doesn't do</h2>
+    <h2 id="what-a-password-doesnt-do">What a password doesn't do</h2>
     <ul>
       <li>Anyone who can open the file can also copy, print or pass it on. If part of it must stay private, <a href="/redact-pdf/">redact that part</a> first.</li>
       <li>The file name isn't encrypted.</li>
@@ -163,23 +173,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

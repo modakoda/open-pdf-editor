@@ -98,8 +98,18 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#split-a-pdf-into-several-files">Split a PDF into several files</a></li>
+        <li><a href="#save-a-few-pages-as-a">Save a few pages as a new PDF</a></li>
+        <li><a href="#delete-pages-from-a-pdf">Delete pages from a PDF</a></li>
+        <li><a href="#rotate-pages-that-were-scanned-sideways">Rotate pages that were scanned sideways</a></li>
+        <li><a href="#good-to-know">Good to know</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Split a PDF into several files</h2>
+    <h2 id="split-a-pdf-into-several-files">Split a PDF into several files</h2>
     <ol class="steps">
       <li><strong>Open the PDF</strong> and click Split in the toolbar, or choose Page › Split Document….</li>
       <li><strong>Choose how to cut it.</strong> “Every N pages” makes files of equal length. “By page ranges” takes one range per line, such as <code>1-3</code>, <code>4-6</code> and <code>7-</code> for everything from page 7 on.</li>
@@ -108,7 +118,7 @@
     </ol>
     <p>To turn every page into its own PDF, choose “Every N pages” and set it to 1.</p>
 
-    <h2>Save a few pages as a new PDF</h2>
+    <h2 id="save-a-few-pages-as-a">Save a few pages as a new PDF</h2>
     <ol>
       <li>Select the pages in the list on the left. Use <kbd>Shift</kbd>-click for a run of pages and <kbd>Ctrl</kbd>/<kbd>⌘</kbd>-click for single ones.</li>
       <li>Click Extract. Your selection is already filled in, and you can change it: <code>1-3, 5, 8-</code>.</li>
@@ -116,14 +126,14 @@
     </ol>
     <p>Tick “Delete these pages from this document after extracting” to move the pages out instead of copying them.</p>
 
-    <h2>Delete pages from a PDF</h2>
+    <h2 id="delete-pages-from-a-pdf">Delete pages from a PDF</h2>
     <p>Select the pages, click Delete in the toolbar and save. You can undo it until you close the file. After saving, the text and images of deleted pages are taken out of the file. They aren't just hidden.</p>
     <p>To remove part of a page instead of all of it, <a href="/redact-pdf/">redact it</a> or <a href="/edit-pdf-text/">delete the text with Edit content</a>.</p>
 
-    <h2>Rotate pages that were scanned sideways</h2>
+    <h2 id="rotate-pages-that-were-scanned-sideways">Rotate pages that were scanned sideways</h2>
     <p>Select them and click Left or Right in the toolbar, or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>R</kbd> to turn them clockwise. The rotation is saved in the file, so it opens the right way up in other apps too.</p>
 
-    <h2>Good to know</h2>
+    <h2 id="good-to-know">Good to know</h2>
     <ul>
       <li>If the original has a password, the new files keep it. You can <a href="/password-protect-pdf/">remove the password</a> first.</li>
       <li>A range can list single pages as well, so <code>1, 4-5</code> on one line makes a file with three pages.</li>
@@ -158,23 +168,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

@@ -98,8 +98,17 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#install-it-on-linux">Install it on Linux</a></li>
+        <li><a href="#how-it-compares-with-other-linux">How it compares with other Linux PDF apps</a></li>
+        <li><a href="#common-jobs">Common jobs</a></li>
+        <li><a href="#open-source-and-quiet">Open source, and quiet</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Install it on Linux</h2>
+    <h2 id="install-it-on-linux">Install it on Linux</h2>
     <p>Get a file from the <a href="/#download">download section</a> or from <a href="https://github.com/modakoda/open-pdf-editor/releases/latest">GitHub Releases</a>. If you aren't sure which one, run <code>uname -m</code>: <code>x86_64</code> means x64, <code>aarch64</code> means ARM64.</p>
     <h3>AppImage, for any distribution</h3>
     <pre><code>chmod +x open-pdf-editor-*.AppImage
@@ -111,7 +120,7 @@
     <h3>tar.gz, without installing</h3>
     <p>Unpack it anywhere and run <code>open-pdf-editor</code> from the folder.</p>
 
-    <h2>How it compares with other Linux PDF apps</h2>
+    <h2 id="how-it-compares-with-other-linux">How it compares with other Linux PDF apps</h2>
     <p>These are good, free tools, and you may want more than one of them.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">App</th><th scope="col">Best at</th><th scope="col">Keep in mind</th></tr></thead>
@@ -124,7 +133,7 @@
       </tbody>
     </table></div>
 
-    <h2>Common jobs</h2>
+    <h2 id="common-jobs">Common jobs</h2>
     <ul>
       <li><a href="/edit-pdf-text/">Change a line of text</a> in a contract or invoice</li>
       <li><a href="/sign-pdf/">Sign with a .p12 certificate</a> and check signatures you receive</li>
@@ -132,7 +141,7 @@
       <li><a href="/redact-pdf/">Redact private details</a> before you share a file</li>
     </ul>
 
-    <h2>Open source, and quiet</h2>
+    <h2 id="open-source-and-quiet">Open source, and quiet</h2>
     <p>The code is on <a href="https://github.com/modakoda/open-pdf-editor">GitHub</a> under the MIT license, and you can build the app yourself with Node.js. Its only network request is the update check, which you can turn off in the Help menu.</p>
     <p>For Chinese, Japanese, Korean, Thai and Devanagari text the app uses fonts installed on your system, so install a Noto package if those characters don't show up.</p>
     </article>
@@ -164,23 +173,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

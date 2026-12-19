@@ -98,8 +98,17 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#install-it-on-your-mac">Install it on your Mac</a></li>
+        <li><a href="#preview-or-open-pdf-editor">Preview or Open PDF Editor?</a></li>
+        <li><a href="#make-it-your-default-pdf-app">Make it your default PDF app</a></li>
+        <li><a href="#what-to-expect">What to expect</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Install it on your Mac</h2>
+    <h2 id="install-it-on-your-mac">Install it on your Mac</h2>
     <ol class="steps">
       <li><strong>Check which Mac you have.</strong> Choose Apple menu › About This Mac. If it says “Chip” and Apple M1 or later, you need the Apple silicon version. If it says “Processor” and Intel, you need the Intel version.</li>
       <li><strong>Download the .dmg</strong> for your Mac from the <a href="/#download">download section</a>.</li>
@@ -108,7 +117,7 @@
     </ol>
     <p>It runs on macOS 13 Ventura and later. macOS blocks apps that aren't signed with a paid Apple developer certificate. If you'd rather check the download first, run <code>shasum -a 256</code> on the file in Terminal and compare the result with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/modakoda/open-pdf-editor/releases/latest">release page</a>.</p>
 
-    <h2>Preview or Open PDF Editor?</h2>
+    <h2 id="preview-or-open-pdf-editor">Preview or Open PDF Editor?</h2>
     <p>Preview is already on your Mac and does a lot. Apple's own guide says <a href="https://support.apple.com/guide/preview/annotate-a-pdf-prvw11580/mac">you can't edit the text of a PDF in it</a>, and that's the main reason to add a second app.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Job</th><th scope="col">Preview</th><th scope="col">Open PDF Editor</th></tr></thead>
@@ -124,7 +133,7 @@
       </tbody>
     </table></div>
 
-    <h2>Make it your default PDF app</h2>
+    <h2 id="make-it-your-default-pdf-app">Make it your default PDF app</h2>
     <ol>
       <li>Click any PDF in Finder once and press <kbd>⌘</kbd>+<kbd>I</kbd>.</li>
       <li>Under “Open with”, choose Open PDF Editor.</li>
@@ -132,7 +141,7 @@
     </ol>
     <p>You can also leave Preview as the default and right-click a file › Open With when you want to edit.</p>
 
-    <h2>What to expect</h2>
+    <h2 id="what-to-expect">What to expect</h2>
     <ul>
       <li>It follows your Mac's light or dark mode and uses the usual shortcuts, such as <kbd>⌘</kbd>+<kbd>S</kbd> and <kbd>⌘</kbd>+<kbd>F</kbd>.</li>
       <li>Files stay on your Mac. The app only goes online to check for a new version, and you can turn that off in the Help menu.</li>
@@ -167,23 +176,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

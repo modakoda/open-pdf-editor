@@ -98,8 +98,18 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#redact-a-pdf-in-five-steps">Redact a PDF in five steps</a></li>
+        <li><a href="#why-a-black-rectangle-is-not">Why a black rectangle is not redaction</a></li>
+        <li><a href="#what-gets-removed">What gets removed</a></li>
+        <li><a href="#how-to-check-a-redacted-pdf">How to check a redacted PDF</a></li>
+        <li><a href="#limits-to-know-about">Limits to know about</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Redact a PDF in five steps</h2>
+    <h2 id="redact-a-pdf-in-five-steps">Redact a PDF in five steps</h2>
     <ol class="steps">
       <li><strong>Open the PDF</strong> and press <kbd>X</kbd> to pick the Redact tool.</li>
       <li><strong>Drag over what has to go.</strong> Each mark stays adjustable: move it, resize it or delete it.</li>
@@ -109,11 +119,11 @@
     </ol>
     <p class="note">Redaction can't be undone once it's saved. Keep a copy of the original if you might need it.</p>
 
-    <h2>Why a black rectangle is not redaction</h2>
+    <h2 id="why-a-black-rectangle-is-not">Why a black rectangle is not redaction</h2>
     <p>Drawing a black box in a PDF adds a shape on top of the page. The words underneath are still in the file. Anyone can select them, copy them or search for them, and deleting the box brings them back.</p>
     <p>The same goes for a black highlighter and for whiteout, including the Whiteout tool in this app. They're fine for tidying up a page, but not for anything confidential.</p>
 
-    <h2>What gets removed</h2>
+    <h2 id="what-gets-removed">What gets removed</h2>
     <ul>
       <li>Text under the mark. The characters around it keep their exact positions.</li>
       <li>The part of an image under the mark: those pixels are gone, the rest of the picture stays.</li>
@@ -121,14 +131,14 @@
     </ul>
     <p>“Sanitize document” also removes the document's properties and metadata, attached files, JavaScript and hidden layers. Those often hold an author's name or an earlier title.</p>
 
-    <h2>How to check a redacted PDF</h2>
+    <h2 id="how-to-check-a-redacted-pdf">How to check a redacted PDF</h2>
     <ol>
       <li>Search the saved file for a word you removed. There should be no match.</li>
       <li>Select everything around the mark, copy it and paste it into a text editor.</li>
       <li>Look in headers, footers and later pages for the same name or number.</li>
     </ol>
 
-    <h2>Limits to know about</h2>
+    <h2 id="limits-to-know-about">Limits to know about</h2>
     <ul>
       <li>A character that only touches a mark is removed whole.</li>
       <li>A line or shape that is partly under a mark is cut off visually, but its coordinates stay in the file. Cover the whole shape if it matters.</li>
@@ -147,9 +157,9 @@
     <h2 id="related-title">More guides</h2>
         <ul class="links">
           <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/sign-pdf/"><span><strong>Sign a PDF</strong>By hand, or with a .p12 / .pfx certificate.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/password-protect-pdf/"><span><strong>Add or remove a password</strong>AES-256 encryption, and how to take a password off again.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="/ocr-pdf/"><span><strong>Make a scanned PDF searchable</strong>Offline OCR that also lets you edit lines of the scan.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/acrobat-alternative/"><span><strong>Free Adobe Acrobat alternative</strong>What it replaces, and when Acrobat is still the better choice.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/annotate-pdf/"><span><strong>Annotate a PDF</strong>Highlights, sticky notes, arrows, shapes and freehand drawing.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
   </aside>
 </main>
@@ -163,23 +173,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

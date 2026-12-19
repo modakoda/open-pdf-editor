@@ -98,8 +98,19 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#installer-or-portable">Installer or portable?</a></li>
+        <li><a href="#if-windows-shows-a-warning">If Windows shows a warning</a></li>
+        <li><a href="#compared-with-edge-and-word">Compared with Edge and Word</a></li>
+        <li><a href="#make-it-your-default-pdf-app">Make it your default PDF app</a></li>
+        <li><a href="#common-jobs">Common jobs</a></li>
+        <li><a href="#private-and-offline">Private and offline</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Installer or portable?</h2>
+    <h2 id="installer-or-portable">Installer or portable?</h2>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Download</th><th scope="col">Choose it when</th><th scope="col">Updates</th></tr></thead>
       <tbody>
@@ -109,12 +120,12 @@
     </table></div>
     <p>Both come for x64 and ARM64 and need Windows 10 or later. Nearly every PC is x64. If yours has a Snapdragon processor, take ARM64. To check, look at Settings › System › About › System type. All files are in the <a href="/#download">download section</a>.</p>
 
-    <h2>If Windows shows a warning</h2>
+    <h2 id="if-windows-shows-a-warning">If Windows shows a warning</h2>
     <p>SmartScreen may say “Windows protected your PC”. It does that for apps without a paid signing certificate that it hasn't seen often. Click “More info”, then “Run anyway”.</p>
     <p>If you'd rather check the file first, run this in PowerShell in your Downloads folder and compare the result with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/modakoda/open-pdf-editor/releases/latest">release page</a>:</p>
     <pre><code>Get-FileHash .\open-pdf-editor-*.exe</code></pre>
 
-    <h2>Compared with Edge and Word</h2>
+    <h2 id="compared-with-edge-and-word">Compared with Edge and Word</h2>
     <p>You may already have what you need. Edge comes with Windows, and many PCs have Word.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">App</th><th scope="col">Good for</th><th scope="col">Keep in mind</th></tr></thead>
@@ -125,13 +136,13 @@
       </tbody>
     </table></div>
 
-    <h2>Make it your default PDF app</h2>
+    <h2 id="make-it-your-default-pdf-app">Make it your default PDF app</h2>
     <ol>
       <li>Right-click a PDF and choose Open with › Choose another app.</li>
       <li>Pick Open PDF Editor and click Always.</li>
     </ol>
 
-    <h2>Common jobs</h2>
+    <h2 id="common-jobs">Common jobs</h2>
     <ul>
       <li><a href="/edit-pdf-text/">Change text</a> in a contract or an invoice</li>
       <li><a href="/merge-pdf/">Merge several PDFs</a> or <a href="/split-pdf/">split one</a></li>
@@ -139,7 +150,7 @@
       <li><a href="/password-protect-pdf/">Add or remove a password</a></li>
     </ul>
 
-    <h2>Private and offline</h2>
+    <h2 id="private-and-offline">Private and offline</h2>
     <p>The app works without an internet connection, an account or a Microsoft sign-in. It only goes online to check for a new version, and you can turn that off in the Help menu. The code is on <a href="https://github.com/modakoda/open-pdf-editor">GitHub</a> under the MIT license.</p>
     </article>
     <aside class="get" aria-label="Download">
@@ -170,23 +181,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

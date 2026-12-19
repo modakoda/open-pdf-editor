@@ -98,15 +98,25 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#add-a-text-watermark">Add a text watermark</a></li>
+        <li><a href="#settings-that-work-well">Settings that work well</a></li>
+        <li><a href="#use-a-logo-instead-of-text">Use a logo instead of text</a></li>
+        <li><a href="#change-or-remove-the-watermark">Change or remove the watermark</a></li>
+        <li><a href="#a-watermark-is-a-label-not">A watermark is a label, not a lock</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Add a text watermark</h2>
+    <h2 id="add-a-text-watermark">Add a text watermark</h2>
     <ol class="steps">
       <li><strong>Open the PDF</strong> and click Watermark in the toolbar, or choose Document › Watermark….</li>
       <li><strong>Type the text</strong>, then set the font size, color, opacity and angle. The preview changes as you go.</li>
       <li><strong>Click “Add watermark” and save.</strong> It's added to the middle of every page.</li>
     </ol>
 
-    <h2>Settings that work well</h2>
+    <h2 id="settings-that-work-well">Settings that work well</h2>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">For</th><th scope="col">Size on A4 or Letter</th><th scope="col">Opacity</th></tr></thead>
       <tbody>
@@ -117,13 +127,13 @@
     </table></div>
     <p>These are starting points. Print a page if people will read it on paper, since a light gray can disappear or turn patchy.</p>
 
-    <h2>Use a logo instead of text</h2>
+    <h2 id="use-a-logo-instead-of-text">Use a logo instead of text</h2>
     <p>The Watermark tool takes text only. For a logo, press <kbd>I</kbd>, choose a PNG or JPEG, click the page to place it and lower its opacity in the panel on the right. This adds it to one page at a time.</p>
 
-    <h2>Change or remove the watermark</h2>
+    <h2 id="change-or-remove-the-watermark">Change or remove the watermark</h2>
     <p>While the file is open, click Watermark again to change the text or click “Remove watermark”. Once you've closed the file, the watermark is part of each page. You can still delete it there with the Edit content tool, page by page. The easiest way back is a copy without the watermark, so use Save As.</p>
 
-    <h2>A watermark is a label, not a lock</h2>
+    <h2 id="a-watermark-is-a-label-not">A watermark is a label, not a lock</h2>
     <p>It tells people what they're looking at. It doesn't stop them from copying the file, and a PDF editor can take it off again. If the content itself needs protecting, <a href="/password-protect-pdf/">set a password</a> or <a href="/redact-pdf/">redact the private parts</a>.</p>
     </article>
     <aside class="get" aria-label="Download">
@@ -154,23 +164,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

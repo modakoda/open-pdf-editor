@@ -98,8 +98,18 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#which-kind-of-signature-do-you">Which kind of signature do you need?</a></li>
+        <li><a href="#add-a-drawn-or-typed-signature">Add a drawn or typed signature</a></li>
+        <li><a href="#sign-with-a-p12-or-pfx">Sign with a .p12 or .pfx certificate</a></li>
+        <li><a href="#check-the-signatures-on-a-pdf">Check the signatures on a PDF</a></li>
+        <li><a href="#limits-to-know-about">Limits to know about</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Which kind of signature do you need?</h2>
+    <h2 id="which-kind-of-signature-do-you">Which kind of signature do you need?</h2>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col"></th><th scope="col">Drawn or typed</th><th scope="col">Certificate</th></tr></thead>
       <tbody>
@@ -111,7 +121,7 @@
     </table></div>
     <p>If someone sent you the document, ask which kind they accept. The rules differ between countries and types of contract.</p>
 
-    <h2>Add a drawn or typed signature</h2>
+    <h2 id="add-a-drawn-or-typed-signature">Add a drawn or typed signature</h2>
     <ol class="steps">
       <li><strong>Open the PDF</strong> and press <kbd>S</kbd> for the Signature tool.</li>
       <li><strong>Draw your signature</strong> with a mouse, trackpad or pen, or switch to Type and enter your name.</li>
@@ -119,7 +129,7 @@
       <li><strong>Save the file.</strong></li>
     </ol>
 
-    <h2>Sign with a .p12 or .pfx certificate</h2>
+    <h2 id="sign-with-a-p12-or-pfx">Sign with a .p12 or .pfx certificate</h2>
     <ol class="steps">
       <li><strong>Choose Document › Sign Digitally</strong> and pick your certificate file.</li>
       <li><strong>Enter its password and click Unlock.</strong> The password is used once and isn't stored.</li>
@@ -129,10 +139,10 @@
     </ol>
     <p>Signatures follow PAdES baseline B-B with SHA-256, and both RSA and ECDSA keys work. If you haven't changed the file since opening it, signatures that were already there stay valid.</p>
 
-    <h2>Check the signatures on a PDF</h2>
+    <h2 id="check-the-signatures-on-a-pdf">Check the signatures on a PDF</h2>
     <p>Open a signed file and the Signatures tab lists who signed, when, for what reason, and whether the file changed afterwards.</p>
 
-    <h2>Limits to know about</h2>
+    <h2 id="limits-to-know-about">Limits to know about</h2>
     <ul>
       <li>Certificates aren't checked against trusted authorities or revocation lists, so signers show as “Identity not verified”. Confirm who signed another way.</li>
       <li>Signing doesn't add a trusted timestamp. The time comes from your computer.</li>
@@ -151,10 +161,10 @@
   <aside class="wrap related" aria-labelledby="related-title">
     <h2 id="related-title">More guides</h2>
         <ul class="links">
+          <li><a href="/password-protect-pdf/"><span><strong>Add or remove a password</strong>AES-256 encryption, and how to take a password off again.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="/fillable-pdf-form/"><span><strong>Create a fillable PDF form</strong>Add text fields, checkboxes, dropdowns and signature fields.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/redact-pdf/"><span><strong>Redact a PDF properly</strong>Remove names and numbers from the file instead of covering them.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/pdf-editor-linux/"><span><strong>PDF editor for Linux</strong>AppImage, .deb and tar.gz, and how it compares with Okular and Draw.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/merge-pdf/"><span><strong>Merge PDF files</strong>Combine several PDFs, or just some of their pages, into one.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/annotate-pdf/"><span><strong>Annotate a PDF</strong>Highlights, sticky notes, arrows, shapes and freehand drawing.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
   </aside>
 </main>
@@ -168,23 +178,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

@@ -98,25 +98,36 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#number-the-pages-in-three-steps">Number the pages in three steps</a></li>
+        <li><a href="#formats-you-can-use">Formats you can use</a></li>
+        <li><a href="#start-from-another-number">Start from another number</a></li>
+        <li><a href="#leave-the-cover-without-a-number">Leave the cover without a number</a></li>
+        <li><a href="#change-or-remove-page-numbers">Change or remove page numbers</a></li>
+        <li><a href="#if-a-number-lands-on-top">If a number lands on top of the footer</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Number the pages in three steps</h2>
+    <h2 id="number-the-pages-in-three-steps">Number the pages in three steps</h2>
     <ol class="steps">
       <li><strong>Open the PDF</strong> and click Page numbers in the toolbar, or choose Document › Page Numbers….</li>
       <li><strong>Set it up.</strong> Choose a format and one of six positions, then the font size, margin and color.</li>
       <li><strong>Click “Add page numbers” and save.</strong></li>
     </ol>
 
-    <h2>Formats you can use</h2>
+    <h2 id="formats-you-can-use">Formats you can use</h2>
     <p>The list has the common ones: <code>1</code>, <code>Page 1</code>, <code>Page 1 of 12</code>, <code>1 / 12</code> and <code>- 1 -</code>. Choose “Custom…” to write your own. <code>{n}</code> stands for the page number and <code>{total}</code> for the number of pages:</p>
     <ul>
       <li><code>Appendix A, page {n}</code></li>
       <li><code>Contract 2041 · {n}/{total}</code></li>
     </ul>
 
-    <h2>Start from another number</h2>
+    <h2 id="start-from-another-number">Start from another number</h2>
     <p>Change “Start at” when the PDF continues another document. If part one ends on page 24, set part two to start at 25. If the parts belong together, you can also <a href="/merge-pdf/">merge them</a> first and number the result.</p>
 
-    <h2>Leave the cover without a number</h2>
+    <h2 id="leave-the-cover-without-a-number">Leave the cover without a number</h2>
     <p>Numbers go on every page, but you can take one off again:</p>
     <ol>
       <li>Set “Start at” to 0, so the page after the cover is page 1.</li>
@@ -125,10 +136,10 @@
     </ol>
     <p>Use a format without the total for this, since <code>{total}</code> counts the cover too.</p>
 
-    <h2>Change or remove page numbers</h2>
+    <h2 id="change-or-remove-page-numbers">Change or remove page numbers</h2>
     <p>While the file is open, click Page numbers again to update the settings or click “Remove page numbers”. After you close the file, the numbers are ordinary text on the page. You can still delete them with Edit content, one page at a time, so keep a copy without numbers if you expect changes.</p>
 
-    <h2>If a number lands on top of the footer</h2>
+    <h2 id="if-a-number-lands-on-top">If a number lands on top of the footer</h2>
     <p>Move it to another corner, or make the margin smaller so it sits closer to the edge of the page. Most printers can't print the outer few millimeters, so print one page to check.</p>
     </article>
     <aside class="get" aria-label="Download">
@@ -159,23 +170,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

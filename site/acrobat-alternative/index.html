@@ -98,8 +98,17 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#what-it-covers">What it covers</a></li>
+        <li><a href="#where-it-differs">Where it differs</a></li>
+        <li><a href="#when-acrobat-is-the-better-choice">When Acrobat is the better choice</a></li>
+        <li><a href="#how-to-switch">How to switch</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>What it covers</h2>
+    <h2 id="what-it-covers">What it covers</h2>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Job</th><th scope="col">In Open PDF Editor</th></tr></thead>
       <tbody>
@@ -108,21 +117,21 @@
         <tr><th scope="row"><a href="/fillable-pdf-form/">Create and fill forms</a></th><td>Six field types, plus editing of existing fields</td></tr>
         <tr><th scope="row"><a href="/ocr-pdf/">OCR</a></th><td>Offline, in English and Lithuanian</td></tr>
         <tr><th scope="row"><a href="/sign-pdf/">Sign</a></th><td>Drawn, typed, or with a .p12 / .pfx certificate</td></tr>
-        <tr><th scope="row">Organize pages</th><td>Reorder, rotate, merge, extract and split</td></tr>
-        <tr><th scope="row">Protect</th><td>AES-256 passwords</td></tr>
-        <tr><th scope="row">Comment and mark up</th><td>Highlights, notes, shapes and freehand ink</td></tr>
+        <tr><th scope="row">Organize pages</th><td>Reorder and rotate, <a href="/merge-pdf/">merge</a>, <a href="/split-pdf/">extract and split</a></td></tr>
+        <tr><th scope="row"><a href="/password-protect-pdf/">Protect</a></th><td>AES-256 passwords</td></tr>
+        <tr><th scope="row"><a href="/annotate-pdf/">Comment and mark up</a></th><td>Highlights, notes, shapes and freehand ink</td></tr>
       </tbody>
     </table></div>
 
-    <h2>Where it differs</h2>
+    <h2 id="where-it-differs">Where it differs</h2>
     <ul>
       <li><strong>Price.</strong> It's free for personal and commercial use. There's no trial, paid tier or watermark.</li>
-      <li><strong>Linux.</strong> It runs on <a href="/pdf-editor-linux/">Linux</a> as well as Windows and macOS. Adobe doesn't offer Acrobat for Linux.</li>
+      <li><strong>Linux.</strong> It runs on <a href="/pdf-editor-linux/">Linux</a> as well as <a href="/pdf-editor-windows/">Windows</a> and <a href="/pdf-editor-mac/">macOS</a>. Adobe doesn't offer Acrobat for Linux.</li>
       <li><strong>Privacy.</strong> There's no sign-in and no cloud storage. Your files stay where you saved them.</li>
       <li><strong>Open code.</strong> Anyone can read it, build it or change it under the MIT license.</li>
     </ul>
 
-    <h2>When Acrobat is the better choice</h2>
+    <h2 id="when-acrobat-is-the-better-choice">When Acrobat is the better choice</h2>
     <p>Open PDF Editor doesn't do everything. Stay with Acrobat, or keep it around, if you need to:</p>
     <ul>
       <li>export a PDF to Word, Excel or PowerPoint</li>
@@ -134,7 +143,7 @@
       <li>work on a phone or tablet</li>
     </ul>
 
-    <h2>How to switch</h2>
+    <h2 id="how-to-switch">How to switch</h2>
     <p>There's nothing to convert. Both apps work with ordinary PDF files, so you can <a href="/#download">download Open PDF Editor</a>, try it on a copy of a real document and keep Acrobat until you're sure. Comments, form fields and certificate signatures made in Acrobat open here too.</p>
     <p class="fine">Adobe and Acrobat are trademarks of Adobe. This project isn't affiliated with or endorsed by Adobe.</p>
     </article>
@@ -149,10 +158,10 @@
   <aside class="wrap related" aria-labelledby="related-title">
     <h2 id="related-title">More guides</h2>
         <ul class="links">
-          <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/redact-pdf/"><span><strong>Redact a PDF properly</strong>Remove names and numbers from the file instead of covering them.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/fillable-pdf-form/"><span><strong>Create a fillable PDF form</strong>Add text fields, checkboxes, dropdowns and signature fields.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/pdf-editor-windows/"><span><strong>PDF editor for Windows</strong>Installer or portable .exe, compared with Edge and Word.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/pdf-editor-mac/"><span><strong>PDF editor for Mac</strong>For Apple silicon and Intel, and what it adds to Preview.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="/pdf-editor-linux/"><span><strong>PDF editor for Linux</strong>AppImage, .deb and tar.gz, and how it compares with Okular and Draw.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
   </aside>
 </main>
@@ -166,23 +175,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

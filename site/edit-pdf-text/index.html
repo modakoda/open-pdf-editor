@@ -98,8 +98,17 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#edit-a-line-of-text-in">Edit a line of text in four steps</a></li>
+        <li><a href="#what-else-you-can-change">What else you can change</a></li>
+        <li><a href="#why-many-free-tools-cant-do">Why many free tools can't do this</a></li>
+        <li><a href="#good-to-know-before-you-start">Good to know before you start</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Edit a line of text in four steps</h2>
+    <h2 id="edit-a-line-of-text-in">Edit a line of text in four steps</h2>
     <ol class="steps">
       <li><strong>Open the PDF.</strong> Drag the file onto the Open PDF Editor window, or choose File › Open.</li>
       <li><strong>Double-click the text you want to change.</strong> The app switches to the Edit content tool and puts a cursor in that line. You can also press <kbd>E</kbd> to pick the tool first.</li>
@@ -107,7 +116,7 @@
       <li><strong>Save.</strong> Press <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>⌘</kbd>+<kbd>S</kbd> on a Mac), or use Save As to keep the original file.</li>
     </ol>
 
-    <h2>What else you can change</h2>
+    <h2 id="what-else-you-can-change">What else you can change</h2>
     <p>With the Edit content tool you can select any line of text, image or vector graphic on the page, then:</p>
     <ul>
       <li>move, resize or rotate it</li>
@@ -117,11 +126,11 @@
     </ul>
     <p>Every step can be undone, so it's safe to experiment before you save.</p>
 
-    <h2>Why many free tools can't do this</h2>
+    <h2 id="why-many-free-tools-cant-do">Why many free tools can't do this</h2>
     <p>A PDF stores letters at fixed positions, not paragraphs. Changing them means rewriting the page's drawing instructions, so a lot of free tools take a shortcut: they put a white box over the old words and a new text box on top. It looks right, but the old text is still there. It turns up when someone searches the file or copies from it.</p>
     <p>Open PDF Editor replaces the text in the page. After you save, a search finds the new words and not the old ones.</p>
 
-    <h2>Good to know before you start</h2>
+    <h2 id="good-to-know-before-you-start">Good to know before you start</h2>
     <h3>Text is edited one line at a time</h3>
     <p>A longer sentence won't push words onto the next line. For a small change such as a name, date, price or typo, this keeps the layout exactly as it was. To rewrite whole paragraphs, go back to the document the PDF was made from if you can.</p>
     <h3>Some fonts contain only the letters already used</h3>
@@ -144,7 +153,7 @@
         <ul class="links">
           <li><a href="/redact-pdf/"><span><strong>Redact a PDF properly</strong>Remove names and numbers from the file instead of covering them.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="/ocr-pdf/"><span><strong>Make a scanned PDF searchable</strong>Offline OCR that also lets you edit lines of the scan.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/fillable-pdf-form/"><span><strong>Create a fillable PDF form</strong>Add text fields, checkboxes, dropdowns and signature fields.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/annotate-pdf/"><span><strong>Annotate a PDF</strong>Highlights, sticky notes, arrows, shapes and freehand drawing.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="/acrobat-alternative/"><span><strong>Free Adobe Acrobat alternative</strong>What it replaces, and when Acrobat is still the better choice.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
   </aside>
@@ -159,23 +168,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

@@ -98,8 +98,18 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#turn-a-pdf-into-a-form">Turn a PDF into a form</a></li>
+        <li><a href="#field-types">Field types</a></li>
+        <li><a href="#tips-for-a-form-people-can">Tips for a form people can finish</a></li>
+        <li><a href="#change-or-fill-in-an-existing">Change or fill in an existing form</a></li>
+        <li><a href="#lock-a-completed-form">Lock a completed form</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>Turn a PDF into a form</h2>
+    <h2 id="turn-a-pdf-into-a-form">Turn a PDF into a form</h2>
     <ol class="steps">
       <li><strong>Open the PDF</strong> you want people to fill in. A page exported from Word, Pages or LibreOffice is a good start.</li>
       <li><strong>Press <kbd>F</kbd></strong> for the Prepare form tool. The field types appear next to it in the toolbar.</li>
@@ -108,7 +118,7 @@
       <li><strong>Save and test it.</strong> Press <kbd>V</kbd> for the Select tool and fill in the form yourself before you send it.</li>
     </ol>
 
-    <h2>Field types</h2>
+    <h2 id="field-types">Field types</h2>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Field</th><th scope="col">Use it for</th></tr></thead>
       <tbody>
@@ -121,7 +131,7 @@
       </tbody>
     </table></div>
 
-    <h2>Tips for a form people can finish</h2>
+    <h2 id="tips-for-a-form-people-can">Tips for a form people can finish</h2>
     <ul>
       <li>Give every field a clear name, such as “Phone” instead of “Text7”. You'll see these names when you collect the answers.</li>
       <li>Leave the font size at 0 and the text adjusts to the field.</li>
@@ -129,10 +139,10 @@
       <li>Duplicate a field to keep a row of boxes the same size.</li>
     </ul>
 
-    <h2>Change or fill in an existing form</h2>
+    <h2 id="change-or-fill-in-an-existing">Change or fill in an existing form</h2>
     <p>Prepare form also works on forms other people made. You can move, resize, rename or delete their fields, and the Fields tab in the sidebar lists them all. To fill in a form, open it and click a field.</p>
 
-    <h2>Lock a completed form</h2>
+    <h2 id="lock-a-completed-form">Lock a completed form</h2>
     <p>To turn the answers into normal page content, choose Document › Properties, tick “Flatten form fields when saving”, then save. Keep a copy with live fields if you want to reuse the form.</p>
     <p class="note">When you merge PDFs, the fields in the files you insert are flattened. Merge first, then add your fields.</p>
     </article>
@@ -149,8 +159,8 @@
         <ul class="links">
           <li><a href="/sign-pdf/"><span><strong>Sign a PDF</strong>By hand, or with a .p12 / .pfx certificate.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a href="/edit-pdf-text/"><span><strong>Edit text in a PDF</strong>Change wording, dates and prices that are already on the page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/ocr-pdf/"><span><strong>Make a scanned PDF searchable</strong>Offline OCR that also lets you edit lines of the scan.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="/acrobat-alternative/"><span><strong>Free Adobe Acrobat alternative</strong>What it replaces, and when Acrobat is still the better choice.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/password-protect-pdf/"><span><strong>Add or remove a password</strong>AES-256 encryption, and how to take a password off again.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/merge-pdf/"><span><strong>Merge PDF files</strong>Combine several PDFs, or just some of their pages, into one.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
   </aside>
 </main>
@@ -164,23 +174,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

@@ -98,8 +98,17 @@
   </figure>
 
   <div class="wrap guide-body">
+    <nav class="toc" aria-labelledby="toc-title">
+      <strong id="toc-title">On this page</strong>
+      <ul>
+        <li><a href="#the-tools-and-their-keys">The tools and their keys</a></li>
+        <li><a href="#what-other-people-see">What other people see</a></li>
+        <li><a href="#work-with-comments-you-received">Work with comments you received</a></li>
+        <li><a href="#before-you-send-the-file">Before you send the file</a></li>
+      </ul>
+    </nav>
     <article class="prose">
-    <h2>The tools and their keys</h2>
+    <h2 id="the-tools-and-their-keys">The tools and their keys</h2>
     <p>Press a key to pick a tool, then click or drag on the page.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">To do this</th><th scope="col">Use</th></tr></thead>
@@ -115,17 +124,17 @@
     </table></div>
     <p>Select a mark to change its color, opacity or thickness in the panel on the right. <kbd>Delete</kbd> removes it, and <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> brings it back.</p>
 
-    <h2>What other people see</h2>
+    <h2 id="what-other-people-see">What other people see</h2>
     <p>Everything you add shows up in any PDF app. There is one difference to know about:</p>
     <ul>
       <li><strong>Sticky notes</strong> are standard PDF comments. Other apps list them as comments and can change them.</li>
       <li><strong>Highlights, shapes, drawings and added text</strong> are saved as part of the page. Other apps show them but don't treat them as comments. Open PDF Editor remembers them, so you can keep editing them after you reopen the file.</li>
     </ul>
 
-    <h2>Work with comments you received</h2>
+    <h2 id="work-with-comments-you-received">Work with comments you received</h2>
     <p>Open a PDF that someone marked up in another app and you can move, change or delete their notes, highlights, shapes, text boxes and links.</p>
 
-    <h2>Before you send the file</h2>
+    <h2 id="before-you-send-the-file">Before you send the file</h2>
     <ul>
       <li>Read your sticky notes once more. They travel with the file, and the other person can open them.</li>
       <li>Whiteout (<kbd>W</kbd>) and a filled rectangle only cover what's below. To remove private details, <a href="/redact-pdf/">redact them</a>.</li>
@@ -160,23 +169,31 @@
       <a data-releases-link href="https://github.com/modakoda/open-pdf-editor/releases">Releases</a>
       <a href="https://github.com/modakoda/open-pdf-editor/blob/main/LICENSE">MIT License</a>
     </nav>
-    <nav class="footer-guides" aria-label="Guides">
-      <a href="/edit-pdf-text/">Edit text</a>
-      <a href="/redact-pdf/">Redact</a>
-      <a href="/ocr-pdf/">OCR</a>
-      <a href="/annotate-pdf/">Annotate</a>
-      <a href="/fillable-pdf-form/">Forms</a>
-      <a href="/merge-pdf/">Merge</a>
-      <a href="/split-pdf/">Split</a>
-      <a href="/add-page-numbers-to-pdf/">Page numbers</a>
-      <a href="/add-watermark-to-pdf/">Watermark</a>
-      <a href="/sign-pdf/">Sign</a>
-      <a href="/password-protect-pdf/">Passwords</a>
-      <a href="/pdf-editor-windows/">Windows</a>
-      <a href="/pdf-editor-mac/">Mac</a>
-      <a href="/pdf-editor-linux/">Linux</a>
-      <a href="/acrobat-alternative/">Acrobat alternative</a>
-    </nav>
+    <div class="footer-guides">
+      <nav aria-label="Edit and mark up"><strong>Edit and mark up</strong>
+        <a href="/edit-pdf-text/">Edit text</a>
+        <a href="/redact-pdf/">Redact</a>
+        <a href="/ocr-pdf/">OCR</a>
+        <a href="/annotate-pdf/">Annotate</a>
+        <a href="/fillable-pdf-form/">Forms</a>
+      </nav>
+      <nav aria-label="Pages"><strong>Pages</strong>
+        <a href="/merge-pdf/">Merge</a>
+        <a href="/split-pdf/">Split</a>
+        <a href="/add-page-numbers-to-pdf/">Page numbers</a>
+        <a href="/add-watermark-to-pdf/">Watermark</a>
+      </nav>
+      <nav aria-label="Sign and protect"><strong>Sign and protect</strong>
+        <a href="/sign-pdf/">Sign</a>
+        <a href="/password-protect-pdf/">Passwords</a>
+      </nav>
+      <nav aria-label="Your system, and comparisons"><strong>Your system, and comparisons</strong>
+        <a href="/pdf-editor-windows/">Windows</a>
+        <a href="/pdf-editor-mac/">Mac</a>
+        <a href="/pdf-editor-linux/">Linux</a>
+        <a href="/acrobat-alternative/">Acrobat alternative</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

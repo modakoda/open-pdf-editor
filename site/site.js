@@ -42,7 +42,7 @@
     'win-x64-setup': /-win-setup-x64\.exe$/, 'win-arm64-setup': /-win-setup-arm64\.exe$/,
     'win-x64-portable': /-win-portable-x64\.exe$/, 'win-arm64-portable': /-win-portable-arm64\.exe$/,
     'linux-x64-appimage': /-linux-(x86_64|x64)\.AppImage$/, 'linux-arm64-appimage': /-linux-(arm64|aarch64)\.AppImage$/,
-    'linux-x64-deb': /-linux-(amd64|x64)\.deb$/, 'linux-arm64-deb': /-linux-arm64\.deb$/,
+    'linux-x64-deb': /_(amd64|x64)\.deb$/, 'linux-arm64-deb': /_arm64\.deb$/,
     'linux-x64-tar': /-linux-x64\.tar\.gz$/, 'linux-arm64-tar': /-linux-arm64\.tar\.gz$/
   }
   const PRIMARY = { mac: () => 'mac-arm64-dmg', win: () => arm ? 'win-arm64-setup' : 'win-x64-setup', linux: () => arm ? 'linux-arm64-appimage' : 'linux-x64-appimage' }

@@ -28,9 +28,29 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the sitemap dates come from the git history
+      # Cloudflare caches .css and .js for hours but pages for minutes, so without a new address per
+      # deploy returning visitors would get the new page with the old styles.
+      - name: Version the CSS and JS links, date the sitemap
+        run: |
+          perl -pi -e "s#\"/(styles\.css|site\.js)\"#\"/\$1?v=${GITHUB_SHA::8}\"#" $(find site -name '*.html')
+          for page in site/index.html site/*/index.html; do
+            path=${page#site/}
+            date=$(git log -1 --format=%cs -- "$page")
+            perl -pi -e "s#modakoda\.com/${path%index.html}</loc>#$&<lastmod>$date</lastmod>#" site/sitemap.xml
+          done
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Tells Bing and the other IndexNow search engines (not Google) that the pages changed.
+      # The key is public by design: the file of the same name in site/ proves the site is ours.
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: |
+          grep -o 'https://open-pdf-editor[^<]*' site/sitemap.xml |
+            jq -Rn '{host: "open-pdf-editor.modakoda.com", key: "13a0ae53c8f2212a8cd494a9f4e845d8", urlList: [inputs]}' |
+            curl -sS --fail-with-body -H 'Content-Type: application/json' -d @- https://api.indexnow.org/indexnow

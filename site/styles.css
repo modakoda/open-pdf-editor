@@ -353,7 +353,7 @@ dialog.lightbox p { color: #c9ccd2; text-align: center; font-size: 14px; margin:
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 
 /* ---- Links to guides ---- */
-.more-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 16px; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+.more-link { display: inline-flex; align-items: center; gap: 8px; margin: 24px 20px 0 0; font-size: 16px; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
 .more-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .more-link .icon { width: 17px; height: 17px; stroke-width: 2.2; }
 .card .more-link { margin-top: 14px; font-size: 15px; }

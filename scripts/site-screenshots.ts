@@ -381,6 +381,92 @@ async function form(page: Page): Promise<void> {
   }
 }
 
+/** A two-page quote to merge into the proposal. */
+async function makeQuote(): Promise<string> {
+  const doc = await PDFDocument.create()
+  doc.registerFontkit(fontkit)
+  const font = (file: string) => doc.embedFont(readFileSync(join(ROOT, 'resources/fonts', file)), { subset: true })
+  const [regular, bold] = [await font('Inter-Regular.ttf'), await font('Inter-Bold.ttf')]
+  for (const [title, text] of [
+    ['Hosting quote', 'Managed hosting for the new website, with daily backups, monitoring and a staging copy for every release.'],
+    ['Service levels', 'Support answers within four working hours. Urgent problems with ordering are handled day and night.']
+  ]) {
+    const page = doc.addPage(A4)
+    page.drawRectangle({ x: 0, y: 0, width: 18, height: A4[1], color: rgb(0.16, 0.36, 0.62) })
+    page.drawText(title, { x: 64, y: 740, size: 28, font: bold, color: INK })
+    paragraph(page, text, 64, 700, 440, regular, 12)
+    for (let i = 0; i < 6; i++) page.drawRectangle({ x: 64, y: 590 - i * 34, width: 440, height: 22, color: i % 2 ? rgb(0.95, 0.96, 0.98) : rgb(0.88, 0.92, 0.97) })
+  }
+  return Buffer.from(await doc.save()).toString('base64')
+}
+
+/** Merge: the pages of a second PDF, dropped between the proposal's thumbnails. */
+async function merge(page: Page): Promise<void> {
+  await zoomOut(page, 2)
+  const quote = await makeQuote()
+  const files = await page.evaluateHandle((data) => {
+    const transfer = new DataTransfer()
+    transfer.items.add(new File([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], 'Hosting quote.pdf', { type: 'application/pdf' }))
+    return transfer
+  }, quote)
+  // Dropped on the upper half of the third thumbnail: the pages land before it.
+  const third = page.locator('[data-testid="thumbnail"]').nth(2)
+  const box = (await third.boundingBox())!
+  await third.dispatchEvent('drop', { dataTransfer: files, clientX: box.x + 10, clientY: box.y + 4 })
+  await page.locator('[data-testid="thumbnail"]').nth(4).waitFor()
+  await page.waitForTimeout(1500)
+}
+
+/** Split: the dialog with one page range per file. */
+async function split(page: Page): Promise<void> {
+  await zoomOut(page, 2)
+  await byTestId(page, 'btn-split').click()
+  await byTestId(page, 'split-mode-ranges').check()
+  await byTestId(page, 'range-input').fill('1-2\n3')
+}
+
+/** Password: the security dialog, filled in. */
+async function password(page: Page): Promise<void> {
+  await zoomOut(page, 2)
+  await byTestId(page, 'btn-security').click()
+  await byTestId(page, 'security-enabled').check()
+  for (const id of ['security-password', 'security-confirm']) await byTestId(page, id).fill('correct horse battery')
+}
+
+/** Page numbers: the dialog with its preview. */
+async function pageNumbers(page: Page): Promise<void> {
+  await zoomOut(page, 2)
+  await byTestId(page, 'btn-page-numbers').click()
+  await byTestId(page, 'page-numbers-format').selectOption('Page {n} of {total}')
+}
+
+/** Watermark: on the page, with the dialog open to change it. */
+async function watermark(page: Page): Promise<void> {
+  await zoomOut(page, 2)
+  await byTestId(page, 'btn-watermark').click()
+  await byTestId(page, 'watermark-text').fill('DRAFT')
+  await byTestId(page, 'watermark-size').fill('130')
+  await byTestId(page, 'watermark-color').fill('#d3263a')
+  await byTestId(page, 'dialog-confirm').click()
+}
+
+/** Annotate: a highlight, an arrow, an ellipse and an open sticky note. */
+async function annotate(page: Page): Promise<void> {
+  await zoomOut(page, 1)
+  await byTestId(page, 'tool-highlight').click()
+  await dragOnPage(page, 0, [55, 296], [470, 311])
+  await page.mouse.move(700, 500)
+  await page.mouse.wheel(0, 230)
+  await byTestId(page, 'tool-ellipse').click()
+  await dragOnPage(page, 0, [486, 436], [538, 640])
+  await byTestId(page, 'tool-arrow').click()
+  await dragOnPage(page, 0, [392, 462], [480, 486])
+  await byTestId(page, 'tool-note').click()
+  const spot = await at(page, 0, 120, 470)
+  await page.mouse.click(spot.x, spot.y)
+  await byTestId(page, 'note-text').fill('Can we compare this with the year before?')
+}
+
 async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true })
   const dir = mkdtempSync(join(tmpdir(), 'ope-site-doc-'))
@@ -398,7 +484,13 @@ async function main(): Promise<void> {
     ['redact', 'light', redact],
     ['sign', 'light', sign],
     ['ocr', 'light', ocr, scan],
-    ['form', 'light', form]
+    ['form', 'light', form],
+    ['merge', 'light', merge],
+    ['split', 'light', split],
+    ['password', 'light', password],
+    ['page-numbers', 'light', pageNumbers],
+    ['watermark', 'light', watermark],
+    ['annotate', 'light', annotate]
   ]
   for (const [name, theme, scene, source] of scenes) {
     if (only && only !== name) continue

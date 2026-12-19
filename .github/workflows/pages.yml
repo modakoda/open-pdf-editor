@@ -30,6 +30,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0 # the sitemap dates come from the git history
+      - name: Check links, search tags and shared parts
+        run: node scripts/check-site.mjs
       # Cloudflare caches .css and .js for hours but pages for minutes, so without a new address per
       # deploy returning visitors would get the new page with the old styles.
       - name: Version the CSS and JS links, date the sitemap

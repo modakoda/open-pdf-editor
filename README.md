@@ -199,7 +199,7 @@ tests/         core, renderer and e2e tests, fixture PDFs
 resources/     bundled fonts
 scripts/       asset copying (pdf.js resources, OCR engine and language data)
 site/          website (plain HTML, one folder per guide), published to GitHub Pages by
-               .github/workflows/pages.yml; list new pages in site/sitemap.xml
+               .github/workflows/pages.yml; check changes with node scripts/check-site.mjs
 ```
 
 The site's screenshots come from the real app: `npm run build`, then

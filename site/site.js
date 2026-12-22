@@ -3,6 +3,13 @@
   const REPO = 'modakoda/open-pdf-editor'
   const root = document.documentElement
 
+  // ---- Visitor counts: Umami, without cookies; skipped on localhost ----
+  const umami = document.createElement('script')
+  umami.src = 'https://cloud.umami.is/script.js'
+  umami.dataset.websiteId = 'c1d20453-53ee-4548-ae4b-1c63867d5012'
+  umami.dataset.domains = 'open-pdf-editor.modakoda.com'
+  document.head.append(umami)
+
   // ---- Theme toggle (explicit light/dark overrides the system setting) ----
   const systemDark = matchMedia('(prefers-color-scheme: dark)')
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches

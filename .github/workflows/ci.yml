@@ -147,3 +147,24 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+
+  # Dependabot's grouped minor and patch updates merge themselves once the jobs above pass.
+  # Major versions and GitHub Actions updates wait for a person.
+  automerge:
+    needs: [build]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      startsWith(github.head_ref, 'dependabot/npm_and_yarn/minor-and-patch-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Only the commit that was tested: a newer push to the branch stops the merge.
+      - run: gh pr merge "$PR_URL" --squash --match-head-commit "$HEAD_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}

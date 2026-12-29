@@ -42,7 +42,7 @@ jobs:
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # A tag pushed with GITHUB_TOKEN starts no new workflow run, so this run builds it. The atomic
       # push fails, changing nothing, if the branch moved or the tag exists (e.g. "Re-run all jobs").
@@ -80,7 +80,7 @@ jobs:
     env:
       FORCE_COLOR: '1'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.version.outputs.tag }}
 
